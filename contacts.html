@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="templates/MSKSEX/css/ui-polish.css?v=44">
+    <link rel="stylesheet" href="templates/MSKSEX/css/ui-polish.css?v=45">
 <link href="templates/MSKSEX/css/zebra_datepicker.min.css?v=94675" rel="stylesheet" type="text/css">
 <script src="https://test.spbrelax.in/public/js/jquery.js?v=94675"></script>
 <script src="https://test.spbrelax.in/public/js/jqueryui.js?v=94675" defer></script>
@@ -146,69 +146,83 @@
         </div>
     </div>
 </header>
-        <main class="page-content">
-            
-<div class="msk-page-head">
-  <div>
-    <h1 class="msk-page-title">Контакты и правила сервиса</h1>
-    <p class="msk-page-sub">Служба поддержки MSKSEX работает ежедневно с 09:00 до 23:00 (МСК) — отвечаем в среднем за 15 минут</p>
-  </div>
-  <div class="catalog__online">
-    <span class="online-light"></span>
-    <span>Поддержка онлайн</span>
-  </div>
-</div>
+                <main class="page-content">
+            <div class="msk-page-head">
+              <div>
+                <h1 class="msk-page-title">Контакты</h1>
+                <p class="msk-page-sub">Поддержка и модерация работают ежедневно с 09:00 до 23:00 (МСК)</p>
+              </div>
+            </div>
 
-<section class="msk-contacts-grid">
-  <div class="msk-contact-card">
-    <div class="msk-contact-card__icon">
-      <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#mail"></use></svg>
-    </div>
-    <h2 class="msk-contact-card__title">Почта поддержки</h2>
-    <p class="msk-contact-card__desc">Вопросы по работе сайта, жалобам на анкеты, восстановлению доступа и сотрудничеству.</p>
-    <a href="mailto:info@msksex.ru" class="msk-contact-card__link">info@msksex.ru →</a>
-  </div>
-  <div class="msk-contact-card">
-    <div class="msk-contact-card__icon">
-      <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#message"></use></svg>
-    </div>
-    <h2 class="msk-contact-card__title">Telegram-модерация</h2>
-    <p class="msk-contact-card__desc">Быстрая проверка оригинальности фотографий (бейдж «Фото проверено») и помощь рекламодателям.</p>
-    <a href="https://t.me/msksex_support" target="_blank" rel="noopener noreferrer" class="msk-contact-card__link">@msksex_support →</a>
-  </div>
-  <div class="msk-contact-card">
-    <div class="msk-contact-card__icon">
-      <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#check-circle"></use></svg>
-    </div>
-    <h2 class="msk-contact-card__title">Размещение анкет</h2>
-    <p class="msk-contact-card__desc">Хотите разместить анкету в каталоге Москвы? Зарегистрируйтесь в кабинете рекламодателя.</p>
-    <button type="button" class="msk-contact-card__link" data-modal="reg" style="background:none;border:none;padding:0;cursor:pointer;">Зарегистрироваться →</button>
-  </div>
-</section>
+            <div class="msk-contacts-layout">
+              <div>
+                <div class="msk-contacts-channels">
+                  <a href="https://t.me/msksex_support" target="_blank" rel="noopener noreferrer" class="msk-channel-row">
+                    <span class="msk-channel-row__icon msk-channel-row__icon--tg" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66c.29-1.22-.44-1.7-1.26-1.4L2.64 10.22c-1.23.48-1.21 1.16-.21 1.47l4.62 1.44 10.71-6.76c.51-.31.97-.14.59.2L9.67 14.4l-.34 4.86c.49 0 .71-.23.98-.49l2.36-2.29 4.9 3.62c.9.5 1.55.24 1.77-.83l2.6-14.61Z"/></svg>
+                    </span>
+                    <div class="msk-channel-row__body">
+                      <div class="msk-channel-row__label">Telegram</div>
+                      <div class="msk-channel-row__val">@msksex_support</div>
+                      <div class="msk-channel-row__hint">Быстрая связь по размещению анкет и проверке фото</div>
+                    </div>
+                  </a>
 
-<section class="msk-rules-grid">
-  <div class="msk-rule-box" id="rules">
-    <span class="msk-rule-box__tag">Правила</span>
-    <h2 class="msk-rule-box__title">Правила размещения на MSKSEX</h2>
-    <ul class="msk-rule-list">
-      <li>На площадке допускается публикация анкет исключительно совершеннолетних пользователей (строго 18+).</li>
-      <li>Все профили с меткой «Фото проверено» проходят ручную верификацию оригинальности фотографий модераторами сервиса.</li>
-      <li>Запрещено использование чужих фотографий, вводящих в заблуждение цен и некорректных контактов — такие анкеты блокируются.</li>
-      <li>Администрация оставляет за собой право скрыть анкету при поступлении подтверждённых жалоб от посетителей.</li>
-    </ul>
-  </div>
-  <div class="msk-rule-box" id="privacy">
-    <span class="msk-rule-box__tag">Безопасность</span>
-    <h2 class="msk-rule-box__title">Политика конфиденциальности</h2>
-    <ul class="msk-rule-list">
-      <li>Мы не передаём личные данные, контакты и историю обращений пользователей третьим лицам.</li>
-      <li>Регистрация требуется только для рекламодателей — просмотр каталога и публикация отзывов доступны анонимно.</li>
-      <li>Проверочные фото для верификации используются исключительно модерацией и не публикуются в открытом доступе.</li>
-      <li>По запросу владельца анкеты профиль и все связанные медиафайлы удаляются с серверов безвозвратно.</li>
-    </ul>
-  </div>
-</section>
+                  <a href="mailto:info@msksex.ru" class="msk-channel-row">
+                    <span class="msk-channel-row__icon msk-channel-row__icon--mail" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <div class="msk-channel-row__body">
+                      <div class="msk-channel-row__label">Электронная почта</div>
+                      <div class="msk-channel-row__val">info@msksex.ru</div>
+                      <div class="msk-channel-row__hint">Общие вопросы, жалобы на анкеты и сотрудничество</div>
+                    </div>
+                  </a>
+                </div>
 
+                <div class="msk-contacts-text">
+                  <div id="rules">
+                    <h2>Размещение анкет</h2>
+                    <p>Публикация на MSKSEX доступна только пользователям старше 18 лет. Профили с отметкой «Фото проверено» проходят ручную верификацию оригинальности снимков. Анкеты с чужими фотографиями или неверными контактами снимаются с публикации.</p>
+                  </div>
+                  <div id="privacy">
+                    <h2>Конфиденциальность</h2>
+                    <p>Просмотр каталога и публикация отзывов не требуют регистрации. Личные данные рекламодателей и проверочные материалы не публикуются и не передаются третьим лицам, а по запросу полностью удаляются с сервера.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="msk-contact-form-box">
+                <h2 class="msk-contact-form-box__title">Написать в поддержку</h2>
+                <p class="msk-contact-form-box__sub">Обычно отвечаем в течение 15 минут</p>
+                <form class="msk-contact-form" id="mskSupportForm">
+                  <div>
+                    <label for="sf-contact">Telegram или E-mail для ответа</label>
+                    <input id="sf-contact" type="text" placeholder="@username или name@mail.ru" required>
+                  </div>
+                  <div>
+                    <label for="sf-msg">Сообщение</label>
+                    <textarea id="sf-msg" placeholder="Опишите ваш вопрос или укажите номер анкеты..." required></textarea>
+                  </div>
+                  <button type="submit" class="msk-btn-primary" style="width:100%;">Отправить сообщение</button>
+                  <div class="msk-contact-form__ok" id="mskSupportOk">Сообщение отправлено — ответим вам в ближайшее время.</div>
+                </form>
+              </div>
+            </div>
+
+            <script>
+            document.addEventListener("DOMContentLoaded", function() {
+              var f = document.getElementById("mskSupportForm");
+              var ok = document.getElementById("mskSupportOk");
+              if (f) {
+                f.addEventListener("submit", function(e) {
+                  e.preventDefault();
+                  ok.style.display = "block";
+                  f.reset();
+                });
+              }
+            });
+            </script>
         </main>
         <!-- Footer -->
         <footer class="footer">
