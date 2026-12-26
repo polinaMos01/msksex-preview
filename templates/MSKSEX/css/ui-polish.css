@@ -403,7 +403,7 @@ button, a, input, select {
   position: absolute;
   inset: 0;
   border-radius: var(--spb-r-lg);
-  background: linear-gradient(90deg, #160c14 0%, #160c14 45%, rgba(22, 12, 20, 0.96) 51%, rgba(22, 12, 20, 0.62) 59%, rgba(22, 12, 20, 0.14) 70%, rgba(22, 12, 20, 0.04) 100%);
+  background: linear-gradient(90deg, rgba(18, 9, 17, 0.92) 0%, rgba(18, 9, 17, 0.72) 38%, rgba(18, 9, 17, 0.12) 60%, rgba(18, 9, 17, 0.0) 100%);
   z-index: 1;
   pointer-events: none;
 }
@@ -414,7 +414,7 @@ button, a, input, select {
   width: 100% !important;
   height: 100% !important;
   border-radius: var(--spb-r-lg) !important;
-  background: url("../img/hero-msk.jpg?v=2") no-repeat right 22% / cover !important;
+  background: url("../img/hero-msk.jpg?v=3") no-repeat right center / cover !important;
   z-index: 0 !important;
 }
 
@@ -1962,6 +1962,345 @@ button, a, input, select {
   font-weight: 700;
   color: var(--spb-ink);
   margin: 24px 0 10px;
+}
+
+/* Contacts & Rules stylish layout */
+.msk-contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .msk-contacts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.msk-contact-card {
+  background: #ffffff;
+  border: 1px solid var(--spb-border);
+  border-radius: var(--spb-r-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.msk-contact-card:hover {
+  border-color: var(--spb-rose-border);
+  box-shadow: 0 10px 26px rgba(110, 32, 78, 0.06);
+}
+
+.msk-contact-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--spb-rose-soft);
+  border: 1px solid var(--spb-rose-border);
+  color: var(--spb-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msk-contact-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.msk-contact-card__title {
+  font-family: var(--spb-font-head);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--spb-ink);
+  margin: 2px 0 0;
+}
+
+.msk-contact-card__desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--spb-ink-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.msk-contact-card__link {
+  font-family: var(--spb-font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--spb-brand);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.msk-contact-card__link:hover {
+  color: var(--spb-rose);
+}
+
+.msk-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 860px) {
+  .msk-rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.msk-rule-box {
+  background: #ffffff;
+  border: 1px solid var(--spb-border);
+  border-radius: var(--spb-r-lg);
+  padding: 26px 28px;
+}
+
+.msk-rule-box__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--spb-r-sm);
+  background: var(--spb-rose-soft);
+  border: 1px solid var(--spb-rose-border);
+  color: var(--spb-brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.msk-rule-box__title {
+  font-family: var(--spb-font-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--spb-ink);
+  margin: 0 0 14px;
+}
+
+.msk-rule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msk-rule-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--spb-ink-2);
+}
+
+.msk-rule-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spb-rose);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* Favorites Empty State (centered, clean, pink heart, CTA button) */
+.msk-empty-state {
+  background: #ffffff;
+  border: 1px solid var(--spb-border);
+  border-radius: var(--spb-r-lg);
+  padding: 56px 24px;
+  margin: 12px 0 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.msk-empty-state__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--spb-rose-soft);
+  border: 1px solid var(--spb-rose-border);
+  color: var(--spb-rose);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.msk-empty-state__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.msk-empty-state__title {
+  font-family: var(--spb-font-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--spb-ink);
+  margin: 0;
+}
+
+.msk-empty-state__text {
+  font-size: 14.5px;
+  color: var(--spb-ink-muted);
+  max-width: 420px;
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.msk-btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 44px !important;
+  padding: 0 22px !important;
+  border-radius: var(--spb-r-md) !important;
+  background: var(--spb-brand) !important;
+  color: #ffffff !important;
+  font-family: var(--spb-font-ui) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.msk-btn-primary:hover {
+  background: var(--spb-rose) !important;
+  color: #ffffff !important;
+}
+
+/* Profile page extras: breadcrumbs, grouped preferences, similar profiles */
+.msk-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--spb-ink-muted);
+  margin: 4px 0 14px;
+}
+
+.msk-breadcrumbs a {
+  color: var(--spb-ink-2);
+  text-decoration: none;
+}
+
+.msk-breadcrumbs a:hover {
+  color: var(--spb-rose);
+}
+
+.msk-pref-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+  .msk-pref-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .msk-pref-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+.msk-pref-card {
+  background: #ffffff;
+  border: 1px solid var(--spb-border);
+  border-radius: var(--spb-r-lg);
+  padding: 18px 20px;
+}
+
+.msk-pref-card__title {
+  font-family: var(--spb-font-head);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--spb-brand);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--spb-border);
+}
+
+.msk-pref-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.msk-pref-card__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--spb-ink-2);
+}
+
+.msk-pref-card__item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msk-pref-card__item-left svg {
+  width: 15px;
+  height: 15px;
+  color: var(--spb-rose);
+  flex-shrink: 0;
+}
+
+.msk-pref-card__price {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--spb-brand);
+  background: var(--spb-rose-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.msk-similar {
+  margin: 36px 0 40px;
+}
+
+.msk-similar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.msk-similar__title {
+  font-family: var(--spb-font-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--spb-ink);
+  margin: 0;
 }
 
 /* 14. MODALS (Auth, Reg, Password, Search, Complaint) — UNIFIED POLISH

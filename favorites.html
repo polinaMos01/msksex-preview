@@ -16,11 +16,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="templates/MSKSEX/css/ui-polish.css?v=41">
+    <link rel="stylesheet" href="templates/MSKSEX/css/ui-polish.css?v=42">
 <link href="templates/MSKSEX/css/zebra_datepicker.min.css?v=94675" rel="stylesheet" type="text/css">
-<script src="https://test.msksex.ru/public/js/jquery.js?v=94675"></script>
-<script src="https://test.msksex.ru/public/js/jqueryui.js?v=94675" defer></script>
-<script src="https://test.msksex.ru/public/js/dle_js.js?v=94675" defer></script>
+<script src="https://test.spbrelax.in/public/js/jquery.js?v=94675"></script>
+<script src="https://test.spbrelax.in/public/js/jqueryui.js?v=94675" defer></script>
+<script src="https://test.spbrelax.in/public/js/dle_js.js?v=94675" defer></script>
 <script src="templates/MSKSEX/js/filter.js?v=94675" defer></script>
 <script src="templates/MSKSEX/js/swiper-bundle.min.js?v=94675" defer></script>
 <script src="templates/MSKSEX/js/modal.js?v=94675" defer></script>
@@ -51,7 +51,7 @@
     <link rel="preload" href="templates/MSKSEX/img/fonts/Mont-Regular.woff" as="font" crossorigin="anonymous" />
     <link rel="preload" href="templates/MSKSEX/img/fonts/Mont-SemiBold.woff" as="font" crossorigin="anonymous" />
 	
-    <link rel="canonical" href="https://msksex.ru/"/>
+    <link rel="canonical" href="profile.html"/>
 	
 
 	
@@ -95,7 +95,7 @@
                 <li><a href="intim-map.html">Карта</a></li>
             </ul>
             <div class="header__nav-btns">
-                <a href="favorites.html" class="active" class="btn btn--circle" aria-label="Избранное"><svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#heart"></use></svg></a>
+                <a href="favorites.html" class="active btn btn--circle" aria-label="Избранное"><svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#heart"></use></svg></a>
                 <button class="btn btn--circle header__search-btn" aria-label="Поиск"><svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#search"></use></svg></button>
             </div>
         </nav>
@@ -153,13 +153,318 @@
     <h1 class="msk-page-title">Избранные анкеты</h1>
     <p class="msk-page-sub">Сохранённые профили, к которым удобно вернуться позже</p>
   </div>
-  <a href="index.html" class="header__auth-btn header__auth-btn--reg" style="text-decoration:none;">В каталог</a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button type="button" id="mskClearFavs" class="prod-reviews__complaint-btn btn btn--void" style="margin:0;">Очистить список</button>
+    <a href="index.html" class="msk-btn-primary">Вернуться в каталог</a>
+  </div>
 </div>
-<section class="catalog">
+<section class="catalog" id="mskFavList">
   <div class="catalog__items">
-    <p>Добавьте анкеты в избранное на главной странице.</p>
+    <div class="item-card with">
+    <div class="item-card__media">
+        <picture class="item-card__photo">
+            <img src="https://test.spbrelax.in/uploads/posts_main/14033.jpg?s1798206759" alt="Кира">
+        </picture>
+        
+        <div class="item-card__photo-verified">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#check-fill"></use></svg>
+            Фото проверено
+        </div>
+        
+        <div class="item-card__count-photo">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#photo-cam"></use></svg>
+            <span>12</span>
+        </div>
+        <button class="item-card__favourites-btn active fav-id-14033 " data-type="minus"  onclick="doFavorites2(14033); return false;" aria-label="в избранное">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart"></use></svg>
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart-fill"></use></svg>
+        </button>
+        <div class="item-card__top" aria-label="топ">
+            <svg>
+                <use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#top"></use>
+            </svg>
+        </div>
+        <a class="item-card__page-link" href="profile.html" aria-label="посмотреть анкету"></a>
+    </div>
+    <div class="item-card__info">
+        <h3 class="item-card__name">Кира</h3>
+        
+        <a href="/result?page=1&metro%5B%5D=1_m" class="item-card__location">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#metro"></use></svg>
+            Тверская
+        </a>
+        
+        
+        <ul class="item-card__params">
+            <li><span>Возраст:</span><span>18</span></li>
+            <li><span>Рост:</span><span>160</span></li>
+            <li><span>Вес:</span><span>50</span></li>
+            <li><span>Грудь:</span><span>1</span></li>
+        </ul>
+        <div class="item-card__prices">
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    час
+                </div>
+                <div class="item-card__price-value">
+                    15000₽
+                </div>
+            </div>
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    выезд
+                </div>
+                <div class="item-card__price-value">
+                    —
+                </div>
+            </div>
+        </div>
+        
+        <ul class="item-card__services">
+		    
+            
+            
+            
+			
+			<li class="item-card__services-item">Анал</li><li class="item-card__services-item">МЖМ</li>
+        </ul> 
+    </div>
+</div><div class="item-card with">
+    <div class="item-card__media">
+        <picture class="item-card__photo">
+            <img src="https://test.spbrelax.in/uploads/posts_main/10800.jpg?s1798206759" alt="Милана">
+        </picture>
+        
+        <div class="item-card__photo-verified">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#check-fill"></use></svg>
+            Фото проверено
+        </div>
+        
+        <div class="item-card__count-photo">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#photo-cam"></use></svg>
+            <span>8</span>
+        </div>
+        <button class="item-card__favourites-btn active fav-id-10800 " data-type="minus"  onclick="doFavorites2(10800); return false;" aria-label="в избранное">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart"></use></svg>
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart-fill"></use></svg>
+        </button>
+        <div class="item-card__top" aria-label="топ">
+            <svg>
+                <use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#top"></use>
+            </svg>
+        </div>
+        <a class="item-card__page-link" href="/profile/10800" target="_blank" aria-label="посмотреть анкету"></a>
+    </div>
+    <div class="item-card__info">
+        <h3 class="item-card__name">Милана</h3>
+        
+        <a href="/result?page=1&metro%5B%5D=50_m" class="item-card__location">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#metro"></use></svg>
+            Арбатская
+        </a>
+        
+        
+        <ul class="item-card__params">
+            <li><span>Возраст:</span><span>21</span></li>
+            <li><span>Рост:</span><span>160</span></li>
+            <li><span>Вес:</span><span>40</span></li>
+            <li><span>Грудь:</span><span>1</span></li>
+        </ul>
+        <div class="item-card__prices">
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    час
+                </div>
+                <div class="item-card__price-value">
+                    —
+                </div>
+            </div>
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    выезд
+                </div>
+                <div class="item-card__price-value">
+                    15000₽
+                </div>
+            </div>
+        </div>
+        
+        <ul class="item-card__services">
+		    
+            <li class="item-card__services-item item-card__services-item--accent">Индивидуалка</li>
+            
+            
+			
+			<li class="item-card__services-item">В мини-юбке</li><li class="item-card__services-item">В чулках</li><li class="item-card__services-item">Эскорт</li>
+        </ul> 
+    </div>
+</div><div class="item-card with">
+    <div class="item-card__media">
+        <picture class="item-card__photo">
+            <img src="https://test.spbrelax.in/uploads/posts_main/13757.jpg?s1798206759" alt="Нюта">
+        </picture>
+        
+        <div class="item-card__photo-verified">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#check-fill"></use></svg>
+            Фото проверено
+        </div>
+        <div class="item-card__count-video">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#video-cam"></use></svg>
+        </div>
+        <div class="item-card__count-photo">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#photo-cam"></use></svg>
+            <span>10</span>
+        </div>
+        <button class="item-card__favourites-btn active fav-id-13757 " data-type="minus"  onclick="doFavorites2(13757); return false;" aria-label="в избранное">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart"></use></svg>
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart-fill"></use></svg>
+        </button>
+        <div class="item-card__top" aria-label="топ">
+            <svg>
+                <use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#top"></use>
+            </svg>
+        </div>
+        <a class="item-card__page-link" href="/profile/13757" target="_blank" aria-label="посмотреть анкету"></a>
+    </div>
+    <div class="item-card__info">
+        <h3 class="item-card__name">Нюта</h3>
+        
+        <a href="/result?page=1&metro%5B%5D=84_m" class="item-card__location">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#metro"></use></svg>
+            Маяковская
+        </a>
+        
+        
+        <ul class="item-card__params">
+            <li><span>Возраст:</span><span>26</span></li>
+            <li><span>Рост:</span><span>170</span></li>
+            <li><span>Вес:</span><span>50</span></li>
+            <li><span>Грудь:</span><span>2</span></li>
+        </ul>
+        <div class="item-card__prices">
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    час
+                </div>
+                <div class="item-card__price-value">
+                    20000₽
+                </div>
+            </div>
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    выезд
+                </div>
+                <div class="item-card__price-value">
+                    22000₽
+                </div>
+            </div>
+        </div>
+        
+        <ul class="item-card__services">
+		    
+            
+            
+            
+			
+			<li class="item-card__services-item">Анал</li><li class="item-card__services-item">МЖМ</li><li class="item-card__services-item">Целуюсь</li><li class="item-card__services-item">Есть подруга</li>
+        </ul> 
+    </div>
+</div><div class="item-card with">
+    <div class="item-card__media">
+        <picture class="item-card__photo">
+            <img src="https://test.spbrelax.in/uploads/posts_main/13954.jpg?s1798206759" alt="Инга">
+        </picture>
+        
+        <div class="item-card__photo-verified">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#check-fill"></use></svg>
+            Фото проверено
+        </div>
+        <div class="item-card__count-video">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#video-cam"></use></svg>
+        </div>
+        <div class="item-card__count-photo">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#photo-cam"></use></svg>
+            <span>17</span>
+        </div>
+        <button class="item-card__favourites-btn active fav-id-13954 " data-type="minus"  onclick="doFavorites2(13954); return false;" aria-label="в избранное">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart"></use></svg>
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#fav-heart-fill"></use></svg>
+        </button>
+        <div class="item-card__top" aria-label="топ">
+            <svg>
+                <use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#top"></use>
+            </svg>
+        </div>
+        <a class="item-card__page-link" href="/profile/13954" target="_blank" aria-label="посмотреть анкету"></a>
+    </div>
+    <div class="item-card__info">
+        <h3 class="item-card__name">Инга</h3>
+        
+        <a href="/result?page=1&metro%5B%5D=3_m" class="item-card__location">
+            <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#metro"></use></svg>
+            Смоленская
+        </a>
+        
+        
+        <ul class="item-card__params">
+            <li><span>Возраст:</span><span>30</span></li>
+            <li><span>Рост:</span><span>170</span></li>
+            <li><span>Вес:</span><span>80</span></li>
+            <li><span>Грудь:</span><span>7</span></li>
+        </ul>
+        <div class="item-card__prices">
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    час
+                </div>
+                <div class="item-card__price-value">
+                    15000₽
+                </div>
+            </div>
+            <div class="item-card__price-item">
+                <div class="item-card__price-type">
+                    выезд
+                </div>
+                <div class="item-card__price-value">
+                    15000₽
+                </div>
+            </div>
+        </div>
+        
+        <ul class="item-card__services">
+		    
+            <li class="item-card__services-item item-card__services-item--accent">Индивидуалка</li>
+            
+            
+			
+			<li class="item-card__services-item">Вирт</li><li class="item-card__services-item">Милфы</li><li class="item-card__services-item">Эскорт</li><li class="item-card__services-item">С селфи</li>
+        </ul> 
+    </div>
+</div>
   </div>
 </section>
+<section class="msk-empty-state" id="mskFavEmpty" style="display:none;">
+  <div class="msk-empty-state__icon">
+    <svg><use xlink:href="templates/MSKSEX/img/sprite.svg?v=9#heart"></use></svg>
+  </div>
+  <h2 class="msk-empty-state__title">В избранном пока пусто</h2>
+  <p class="msk-empty-state__text">Нажимайте на сердечко на карточках девушек в каталоге, чтобы сохранить понравившиеся анкеты в свой список.</p>
+  <a href="index.html" class="msk-btn-primary">Перейти в каталог</a>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var clearBtn = document.getElementById("mskClearFavs");
+  var listEl = document.getElementById("mskFavList");
+  var emptyEl = document.getElementById("mskFavEmpty");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function() {
+      listEl.style.display = "none";
+      emptyEl.style.display = "flex";
+      clearBtn.style.display = "none";
+    });
+  }
+});
+</script>
 
         </main>
         <!-- Footer -->
