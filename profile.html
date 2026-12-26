@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="templates/MSKSEX/css/ui-polish.css?v=49">
+    <link rel="stylesheet" href="templates/MSKSEX/css/ui-polish.css?v=50">
 <link href="templates/MSKSEX/css/zebra_datepicker.min.css?v=94675" rel="stylesheet" type="text/css">
 <link href="templates/MSKSEX/js/fancyapps-ui/fancybox.css?v=94675" rel="stylesheet" type="text/css">
 <script src="https://test.spbrelax.in/public/js/jquery.js?v=94675"></script>
@@ -567,14 +567,11 @@
 
 <!-- Reviews -->
 <section class="prod-reviews">
-    <div class="msk-similar__head">
-      <h2 class="prod-reviews__title" style="margin:0;">Отзывы о Кире (3)</h2>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="msk-btn-primary" data-modal="review">Оставить отзыв</button>
-        <button class="prod-reviews__complaint-btn btn btn--void" data-modal="complaint" style="margin:0;">Пожаловаться</button>
-      </div>
+    <div class="msk-similar__head" style="gap:12px;flex-wrap:wrap;">
+      <h2 class="prod-reviews__title" style="margin:0;">Отзывы (2)</h2>
+      <button class="msk-btn-primary" data-modal="review" style="height:40px !important;padding:0 18px !important;font-size:14px !important;">Оставить отзыв</button>
     </div>
-    <div class="msk-reviews-grid" style="margin-bottom:0;">
+    <div class="msk-reviews-grid" style="margin-bottom:14px;">
       <article class="msk-review-card">
         <div class="msk-review-card__top">
           <div class="msk-review-card__meta">
@@ -595,6 +592,9 @@
         </div>
         <p class="msk-review-card__text">Заказывал выезд в отель в центре — приехала вовремя, выглядела сногсшибательно. Очень лёгкая в общении, нежная и внимательная. 10 из 10!</p>
       </article>
+    </div>
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" class="msk-complaint-link" data-modal="complaint">Пожаловаться на анкету</button>
     </div>
 </section>
 

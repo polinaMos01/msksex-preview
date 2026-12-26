@@ -1954,6 +1954,24 @@ button, a, input, select {
   color: var(--spb-brand) !important;
 }
 
+.msk-complaint-link {
+  background: none !important;
+  border: none !important;
+  padding: 6px 0 !important;
+  font-family: var(--spb-font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--spb-ink-muted) !important;
+  cursor: pointer !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  transition: color 0.15s ease !important;
+}
+
+.msk-complaint-link:hover {
+  color: var(--spb-brand) !important;
+}
+
 /* 13. INTIM MAP, REVIEWS, FAVORITES, STATIC PAGES
    -------------------------------------------------------------------------- */
 .msk-page-head {
