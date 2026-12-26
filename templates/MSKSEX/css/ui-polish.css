@@ -359,6 +359,90 @@ button, a, input, select {
   }
 }
 
+/* Mobile & tablet header: hide desktop nav, keep logo + auth + burger in one clean row */
+@media (max-width: 959px) {
+  html,
+  body,
+  .page-wrap {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+
+  .header {
+    padding: 8px 0 6px !important;
+  }
+
+  .header__container {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+    min-height: 54px !important;
+  }
+
+  .header__logo {
+    margin-right: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .header__nav {
+    display: none !important;
+  }
+
+  .header__auth {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .header__menu-btn {
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+  }
+
+  .header__menu .header__nav-links {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    gap: 4px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .header__logo img {
+    height: 30px !important;
+    max-width: 130px !important;
+  }
+
+  .header__login-btn {
+    height: 34px !important;
+    padding: 0 8px !important;
+    font-size: 13px !important;
+    gap: 4px !important;
+  }
+
+  .header__login-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .header__reg-btn,
+  .header__reg-btn.btn {
+    height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    gap: 0 !important;
+  }
+
+  .header__reg-btn svg {
+    display: none !important;
+  }
+
+  .header__menu-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
 .header__menu-btn {
   width: 38px !important;
   height: 38px !important;
