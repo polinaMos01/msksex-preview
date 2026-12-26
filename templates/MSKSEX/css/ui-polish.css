@@ -797,6 +797,95 @@ button, a, input, select {
   padding: 16px !important;
 }
 
+/* Mobile & tablet filters: clean 50/50 bar + full-width accordion inside drawer */
+@media (max-width: 1023px) {
+  .catalog__head {
+    gap: 10px 12px !important;
+  }
+
+  .catalog__selections {
+    width: 100% !important;
+    margin-left: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .catalog__filter-btn,
+  .catalog__filter-btn.btn,
+  .sort-by,
+  .sort-by__opener {
+    width: 100% !important;
+    height: 42px !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+  }
+
+  .sort-by__list {
+    left: 0 !important;
+    right: 0 !important;
+    min-width: 100% !important;
+  }
+
+  .filter {
+    padding: 20px 16px 28px !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+  }
+
+  .filter__elements {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .filter__item {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  .filter__item-opener {
+    width: 100% !important;
+    height: 46px !important;
+    padding: 0 16px !important;
+    justify-content: space-between !important;
+    border-radius: var(--spb-r-md) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+  }
+
+  .filter__item-content {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 6px !important;
+    padding: 14px !important;
+    box-shadow: none !important;
+    border-radius: var(--spb-r-md) !important;
+    background: var(--spb-bg-soft) !important;
+  }
+
+  .filter__btns {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 16px !important;
+  }
+
+  .filter__btns button {
+    width: 100% !important;
+    height: 46px !important;
+    margin: 0 !important;
+    border-radius: var(--spb-r-md) !important;
+  }
+}
+
 .filter button[type="reset"],
 .filter__reset {
   height: 36px !important;
