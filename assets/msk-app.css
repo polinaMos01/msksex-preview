@@ -1376,6 +1376,36 @@ img { max-width: 100%; }
   display: block;
 }
 
+.msx-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--msx-muted);
+  cursor: pointer;
+}
+
+.msx-consent input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--msx-brand);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.msx-consent a {
+  color: var(--msx-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msx-consent a:hover {
+  color: var(--msx-rose);
+}
+
 .msx-ok-msg {
   display: none;
   margin-top: 12px;

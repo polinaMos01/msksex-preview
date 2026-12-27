@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=4">
+  <link rel="stylesheet" href="assets/msk-app.css?v=5">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -410,6 +410,10 @@
         <div class="msx-field"><label>E-mail</label><input type="email" required placeholder="name@mail.ru"></div>
         <div class="msx-field"><label>Пароль (от 6 символов)</label><input type="password" required></div>
         <div class="msx-field"><label>Повторите пароль</label><input type="password" required></div>
+                <label class="msx-consent">
+          <input type="checkbox" required>
+          <span>Подтверждаю, что мне есть 18 лет, и согласен с <a href="contacts.html#privacy" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и <a href="contacts.html#rules" target="_blank" rel="noopener noreferrer">правилами сервиса</a></span>
+        </label>
         <button type="submit" class="msx-btn-solid" style="width:100%;height:44px;">Создать аккаунт</button>
         <div class="msx-ok-msg">Регистрация выполнена! <a href="lk-profiles.html" style="color:#166534;font-weight:700;">Перейти в кабинет →</a></div>
       </form>
