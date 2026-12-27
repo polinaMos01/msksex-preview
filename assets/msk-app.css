@@ -663,10 +663,20 @@ img { max-width: 100%; }
   top: 8px;
   left: 8px;
   z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 22px;
   height: 22px;
   color: #fbbf24;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.msx-tile-crown svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .msx-tile-verified {
