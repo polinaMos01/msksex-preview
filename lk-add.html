@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=6">
+  <link rel="stylesheet" href="assets/msk-app.css?v=7">
 </head>
 <body>
   <div class="msx-shell">
@@ -27,7 +27,7 @@
         </nav>
         <div class="msx-auth-group">
           <a href="lk-balance.html" class="msx-btn-ghost"><span>14 500 ₽</span></a>
-          <a href="lk-profiles.html" class="msx-btn-solid"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-user"></use></svg><span>Кабинет</span></a>
+          <a href="lk-profiles.html" class="msx-btn-solid"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-user"></use></svg><span>Кабинет</span></a>
         </div>
         <button type="button" class="msx-burger" data-msx-burger aria-label="Меню">
           <span></span><span></span><span></span>
@@ -37,7 +37,11 @@
         <ul>
           <li><a href="lk-profiles.html">Мои анкеты (3)</a></li>
           <li><a href="lk-add.html">Добавить анкету</a></li>
-          <li><a href="lk-balance.html">Тарифы и баланс</a></li>
+          <li><a href="lk-balance.html">Тарифы и пополнение</a></li>
+          <li><a href="lk-finance.html">Статистика операций</a></li>
+          <li><a href="lk-messages.html">Сообщения (1)</a></li>
+          <li><a href="lk-blacklist.html">Чёрный список (ЧС)</a></li>
+          <li><a href="lk-transfer.html">Перевод пользователю</a></li>
           <li><a href="lk-settings.html">Настройки</a></li>
           <li><a href="index.html">Вернуться на сайт</a></li>
         </ul>
@@ -55,12 +59,16 @@
             <span class="lk-balance-pill__plus" aria-label="Пополнить">+</span>
           </a>
           <ul class="lk-nav">
-            <li><a href="lk-profiles.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-user"></use></svg><span>Мои анкеты</span></a></li>
-            <li><a href="lk-add.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-check"></use></svg><span>Добавить</span></a></li>
-            <li><a href="lk-balance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-crown"></use></svg><span>Баланс</span></a></li>
-            <li><a href="lk-settings.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-filter"></use></svg><span>Настройки</span></a></li>
+            <li><a href="lk-profiles.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">3</span></a></li>
+            <li><a href="lk-add.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-check"></use></svg><span>Добавить</span></a></li>
+            <li><a href="lk-balance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-crown"></use></svg><span>Тарифы</span></a></li>
+            <li><a href="lk-finance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-chart"></use></svg><span>Статистика</span></a></li>
+            <li><a href="lk-messages.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-chat"></use></svg><span>Сообщения</span><span class="lk-nav-badge">1</span></a></li>
+            <li><a href="lk-blacklist.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-shield"></use></svg><span>ЧС</span></a></li>
+            <li><a href="lk-transfer.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-transfer"></use></svg><span>Перевод</span></a></li>
+            <li><a href="lk-settings.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-filter"></use></svg><span>Настройки</span></a></li>
             <li class="lk-nav__sep"></li>
-            <li class="lk-nav__site"><a href="index.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-login"></use></svg><span>На сайт</span></a></li>
+            <li class="lk-nav__site"><a href="index.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=4#msx-login"></use></svg><span>На сайт</span></a></li>
           </ul>
           <div class="lk-account-meta">
             Аккаунт рекламодателя:
@@ -85,7 +93,7 @@
       <div class="lk-field"><label>Имя в анкете *</label><input type="text" placeholder="Например, Кира" required></div>
       <div class="lk-field"><label>Телефон *</label><input type="tel" placeholder="+7 (999) 000-00-00" required></div>
       <div class="lk-field"><label>Telegram</label><input type="text" placeholder="@username"></div>
-      <div class="lk-field"><label>Время приёма</label><select><option>Круглосуточно</option><option>С 10:00 до 23:00</option><option>По договорённости</option></select></div>
+      <div class="lk-field"><label>MAX (ссылка или ник)</label><input type="text" placeholder="max.ru/u/..."></div>
     </div>
     <div class="lk-form-grid lk-form-grid--4" style="margin-top:14px;">
       <div class="lk-field"><label>Возраст *</label><input type="number" min="18" max="60" placeholder="22" required></div>
