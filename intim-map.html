@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=5">
+  <link rel="stylesheet" href="assets/msk-app.css?v=6">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
-<body>
+<body class="has-msx-tabbar">
   <div class="msx-shell">
     <header class="msx-topbar">
       <div class="msx-topbar-in">
@@ -28,20 +28,20 @@
             <li><a href="intim-map.html" class="is-current">Карта</a></li>
           </ul>
           <div class="msx-nav-tools">
-            <a href="favorites.html" class="msx-circle-btn" aria-label="Избранное"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-heart"></use></svg></a>
-            <button type="button" class="msx-circle-btn" data-msx-search-btn aria-label="Поиск"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-search"></use></svg></button>
+            <a href="favorites.html" class="msx-circle-btn" aria-label="Избранное"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-heart"></use></svg></a>
+            <button type="button" class="msx-circle-btn" data-msx-search-btn aria-label="Поиск"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-search"></use></svg></button>
           </div>
         </nav>
         <div class="msx-auth-group">
-          <button type="button" class="msx-btn-ghost" data-msx-open="auth"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-login"></use></svg><span>Войти</span></button>
-          <button type="button" class="msx-btn-solid" data-msx-open="reg"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-user"></use></svg><span>Регистрация</span></button>
+          <button type="button" class="msx-btn-ghost" data-msx-open="auth"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-login"></use></svg><span>Войти</span></button>
+          <button type="button" class="msx-btn-solid" data-msx-open="reg"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-user"></use></svg><span>Регистрация</span></button>
         </div>
         <button type="button" class="msx-burger" data-msx-burger aria-label="Меню">
           <span></span><span></span><span></span>
         </button>
       </div>
       <form class="msx-searchbar" data-msx-search-bar action="index.html" method="get">
-        <svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-search"></use></svg>
+        <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-search"></use></svg>
         <input type="search" name="q" placeholder="Введите имя, станцию метро или телефон">
       </form>
       <div class="msx-drawer" data-msx-drawer>
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <!-- Auth Modal -->
   <div class="msx-modal" data-msx-modal="auth">
     <div class="msx-modal-box">
-      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-close"></use></svg></button>
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-close"></use></svg></button>
       <h2 class="msx-modal-title">Вход в кабинет</h2>
       <form data-msx-form>
         <div class="msx-field"><label>E-mail или логин</label><input type="text" required placeholder="name@msksex.ru" data-msx-email></div>
@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <!-- Reg Modal -->
   <div class="msx-modal" data-msx-modal="reg">
     <div class="msx-modal-box">
-      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-close"></use></svg></button>
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-close"></use></svg></button>
       <h2 class="msx-modal-title">Регистрация рекламодателя</h2>
       <form data-msx-form>
         <div class="msx-field"><label>E-mail</label><input type="email" required placeholder="name@mail.ru"></div>
@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <!-- Review Modal -->
   <div class="msx-modal" data-msx-modal="review">
     <div class="msx-modal-box">
-      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-close"></use></svg></button>
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-close"></use></svg></button>
       <h2 class="msx-modal-title">Оставить отзыв</h2>
       <form data-msx-form>
         <div class="msx-field"><label>Ваше имя</label><input type="text" required placeholder="Например, Алексей"></div>
@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <!-- Complaint Modal -->
   <div class="msx-modal" data-msx-modal="complaint">
     <div class="msx-modal-box">
-      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg#msx-close"></use></svg></button>
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-close"></use></svg></button>
       <h2 class="msx-modal-title">Пожаловаться на анкету</h2>
       <form data-msx-form>
         <div class="msx-field"><label>Причина обращения</label><textarea required placeholder="Чужие фото, неверная цена или недоступен телефон..."></textarea></div>
@@ -202,6 +202,26 @@ document.addEventListener("DOMContentLoaded", function() {
     </div>
   </div>
 
-  <script src="assets/msk-app.js?v=2" defer></script>
+  
+  <!-- Mobile Bottom Tabbar (4 items: Главная, Поиск, Метро, Избранное) -->
+  <nav class="msx-tabbar" aria-label="Мобильная навигация">
+    <a href="index.html" class="msx-tabbar-item">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-home"></use></svg>
+      <span>Главная</span>
+    </a>
+    <button type="button" class="msx-tabbar-item" data-msx-tab-search>
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-search"></use></svg>
+      <span>Поиск</span>
+    </button>
+    <a href="intim-map.html" data-dle-href="/metro-search" class="msx-tabbar-item is-active">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-metro"></use></svg>
+      <span>Метро</span>
+    </a>
+    <a href="favorites.html" class="msx-tabbar-item">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=3#msx-heart"></use></svg>
+      <span>Избранное</span>
+    </a>
+  </nav>
+  <script src="assets/msk-app.js?v=3" defer></script>
 </body>
 </html>

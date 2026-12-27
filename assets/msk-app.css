@@ -1053,17 +1053,24 @@ img { max-width: 100%; }
 .msx-msg-btn svg { width: 22px; height: 22px; }
 .msx-msg-btn--tg { background: #eaf6fd; color: #229ed9; }
 .msx-msg-btn--wa { background: #e8faef; color: #16a34a; }
+.msx-msg-btn--max { background: #eef0ff; color: #5445ff; }
 
 .msx-prof-note { font-size: 13px; color: var(--msx-muted); margin: -8px 0 0; }
 
 .msx-prof-tariffs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .msx-prof-tariffs {
+    grid-template-columns: 1fr;
+  }
 }
 
 .msx-tariff-box {
-  padding: 14px 16px;
+  padding: 15px 16px;
   border-radius: var(--msx-r-lg);
   border: 1px solid var(--msx-line);
   background: #ffffff;
@@ -1077,21 +1084,64 @@ img { max-width: 100%; }
 
 .msx-tariff-box__head {
   font-family: var(--msx-font-head);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
-  margin-bottom: 8px;
-  display: flex;
-  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--msx-line);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.msx-tariff-box--night .msx-tariff-box__head {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.msx-tariff-box__col {
+  font-family: var(--msx-font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--msx-muted);
+  text-align: right;
+  min-width: 74px;
+}
+
+.msx-tariff-box--night .msx-tariff-box__col {
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .msx-tariff-box__row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13.5px;
-  margin-top: 4px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 14px;
+  margin-top: 6px;
 }
 
-.msx-tariff-box__row b { font-variant-numeric: proportional-nums; letter-spacing: -0.02em; }
+.msx-tariff-box__row span {
+  color: var(--msx-ink-2);
+  white-space: nowrap;
+}
+
+.msx-tariff-box--night .msx-tariff-box__row span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.msx-tariff-box__row b {
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-align: right;
+  min-width: 74px;
+  color: var(--msx-brand);
+}
+
+.msx-tariff-box--night .msx-tariff-box__row b {
+  color: #ffffff;
+}
 
 .msx-prof-desc {
   background: var(--msx-soft);
@@ -1783,4 +1833,62 @@ img { max-width: 100%; }
   .lk-sum-chips { display: grid; grid-template-columns: 1fr 1fr; }
   .lk-sum-chip { width: 100%; }
   .lk-card .msx-btn-solid, .lk-card .msx-btn-outline { width: 100%; height: 44px; }
+}
+
+/* ---------- Mobile Bottom Tabbar (4 items: Главная, Поиск, Метро, Избранное) ---------- */
+.msx-tabbar {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  body.has-msx-tabbar {
+    padding-bottom: 72px;
+  }
+
+  .msx-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 85;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--msx-line);
+    box-shadow: 0 -6px 20px rgba(25, 20, 23, 0.06);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .msx-tabbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+    color: var(--msx-ink-2);
+    font-family: var(--msx-font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .msx-tabbar-item svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+  }
+
+  .msx-tabbar-item.is-active,
+  .msx-tabbar-item:hover {
+    color: var(--msx-brand);
+    font-weight: 600;
+  }
 }

@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 2. Header search toggle
+  // 2. Header search toggle + mobile tabbar search trigger
   var searchBtn = document.querySelector("[data-msx-search-btn]");
   var searchBar = document.querySelector("[data-msx-search-bar]");
   if (searchBtn && searchBar) {
@@ -21,6 +21,17 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+  document.querySelectorAll("[data-msx-tab-search]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (searchBar) {
+        searchBar.classList.add("is-open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        var inp = searchBar.querySelector("input");
+        if (inp) setTimeout(function () { inp.focus(); }, 250);
+      }
+    });
+  });
 
   // 3. Mobile filter drawer toggle
   var fltToggle = document.querySelector("[data-msx-flt-toggle]");
