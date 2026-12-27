@@ -129,4 +129,37 @@ document.addEventListener("DOMContentLoaded", function () {
       form.reset();
     });
   });
+
+  // 10. Password visibility toggle (eye icon on all password inputs)
+  document.querySelectorAll('input[type="password"]').forEach(function (inp) {
+    if (inp.closest(".msx-pass-wrap")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "msx-pass-wrap";
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "msx-pass-eye";
+    btn.setAttribute("aria-label", "Показать пароль");
+    btn.innerHTML = '<svg aria-hidden="true"><use href="assets/msk-icons.svg?v=2#msx-eye"></use></svg>';
+    wrap.appendChild(btn);
+
+    btn.addEventListener("click", function () {
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
+      btn.innerHTML = '<svg aria-hidden="true"><use href="assets/msk-icons.svg?v=2#' + (show ? "msx-eye-off" : "msx-eye") + '"></use></svg>';
+    });
+  });
+
+  // 11. Latin-only email mask (strips Cyrillic & spaces on input/paste)
+  document.querySelectorAll('input[type="email"], input[data-msx-email]').forEach(function (inp) {
+    inp.setAttribute("inputmode", "email");
+    inp.setAttribute("autocomplete", "email");
+    inp.addEventListener("input", function () {
+      var clean = inp.value.replace(/[^a-zA-Z0-9@._+-]/g, "");
+      if (clean !== inp.value) inp.value = clean;
+    });
+  });
 });

@@ -1336,6 +1336,46 @@ img { max-width: 100%; }
 .msx-field textarea { min-height: 104px; resize: vertical; }
 .msx-field input:focus, .msx-field textarea:focus { border-color: var(--msx-brand); box-shadow: 0 0 0 3px rgba(110, 32, 78, 0.1); outline: none; }
 
+.msx-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.msx-pass-wrap input {
+  padding-right: 42px !important;
+}
+
+.msx-pass-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--msx-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.msx-pass-eye:hover {
+  color: var(--msx-brand);
+  background: var(--msx-soft);
+}
+
+.msx-pass-eye svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .msx-ok-msg {
   display: none;
   margin-top: 12px;
