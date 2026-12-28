@@ -250,6 +250,29 @@ img { max-width: 100%; }
 .msx-btn-solid svg { width: 17px; height: 17px; }
 .msx-btn-solid:hover { background: var(--msx-rose); color: #ffffff; }
 
+.msx-btn-ic-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.msx-btn-ic-circle svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.msx-btn-solid:hover .msx-btn-ic-circle {
+  background: rgba(255, 255, 255, 0.28);
+}
+
 .msx-btn-outline {
   height: 38px;
   padding: 0 16px;
