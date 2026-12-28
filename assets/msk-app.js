@@ -60,13 +60,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  var sortWrap = document.querySelector("[data-msx-sort]");
-  if (sortWrap) {
+  var sortWraps = document.querySelectorAll("[data-msx-sort]");
+  sortWraps.forEach(function (sortWrap) {
     var sortBtn = sortWrap.querySelector(".msx-sort-btn");
     var sortLbl = sortWrap.querySelector("[data-msx-sort-label]");
+    if (!sortBtn) return;
     sortBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      sortWrap.classList.toggle("is-open");
+      var wasOpen = sortWrap.classList.contains("is-open");
+      sortWraps.forEach(function (w) { w.classList.remove("is-open"); });
+      if (!wasOpen) sortWrap.classList.add("is-open");
     });
     sortWrap.querySelectorAll(".msx-sort-menu li").forEach(function (li) {
       li.addEventListener("click", function () {
@@ -76,14 +79,14 @@ document.addEventListener("DOMContentLoaded", function () {
         sortWrap.classList.remove("is-open");
       });
     });
-  }
+  });
 
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".msx-flt-item")) {
       document.querySelectorAll(".msx-flt-item.is-open").forEach(function (el) { el.classList.remove("is-open"); });
     }
-    if (sortWrap && !e.target.closest("[data-msx-sort]")) {
-      sortWrap.classList.remove("is-open");
+    if (!e.target.closest("[data-msx-sort]")) {
+      sortWraps.forEach(function (w) { w.classList.remove("is-open"); });
     }
   });
 
@@ -178,6 +181,18 @@ document.addEventListener("DOMContentLoaded", function () {
     inp.addEventListener("input", function () {
       var clean = inp.value.replace(/[^a-zA-Z0-9@._+-]/g, "");
       if (clean !== inp.value) inp.value = clean;
+    });
+  });
+
+  // 12. Clean date mask DD.MM.YYYY (replaces ugly native datepicker)
+  document.querySelectorAll("input[data-msx-date]").forEach(function (inp) {
+    inp.setAttribute("inputmode", "numeric");
+    inp.setAttribute("maxlength", "10");
+    inp.addEventListener("input", function () {
+      var d = inp.value.replace(/\D/g, "").slice(0, 8);
+      if (d.length > 4) inp.value = d.slice(0, 2) + "." + d.slice(2, 4) + "." + d.slice(4);
+      else if (d.length > 2) inp.value = d.slice(0, 2) + "." + d.slice(2);
+      else inp.value = d;
     });
   });
 });
