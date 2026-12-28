@@ -103,21 +103,23 @@ img { max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 60;
-  padding: 12px 0 8px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 6px 0;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--msx-line);
 }
 
 .msx-topbar-in {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 62px;
-  padding: 8px 18px;
-  background: var(--msx-soft);
-  border: 1px solid var(--msx-line);
-  border-radius: var(--msx-r-lg);
+  gap: 14px;
+  min-height: 54px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 .msx-brand-link {
@@ -305,32 +307,31 @@ img { max-width: 100%; }
 
 .msx-burger {
   display: none;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--msx-r-md);
-  border: 1px solid var(--msx-line);
-  background: #ffffff;
+  border: none;
+  background: transparent;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 4.5px;
   padding: 0;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .msx-burger:hover {
-  border-color: var(--msx-rose-line);
-  background: var(--msx-rose-soft);
+  background: rgba(34, 15, 28, 0.05);
 }
 
 .msx-burger span {
   display: block;
-  width: 15px;
+  width: 19px;
   height: 1.6px;
   border-radius: 2px;
-  background: var(--msx-brand);
+  background: var(--msx-ink);
 }
 
 .msx-searchbar {
@@ -398,22 +399,22 @@ img { max-width: 100%; }
 .msx-drawer a:hover { background: var(--msx-rose-soft); color: var(--msx-brand); }
 
 @media (max-width: 959px) {
-  .msx-topbar { padding: 8px 0 6px; }
-  .msx-topbar-in { padding: 8px 12px; min-height: 54px; gap: 8px; }
+  .msx-topbar { padding: 4px 0; margin-bottom: 8px; }
+  .msx-topbar-in { padding: 0; min-height: 52px; gap: 6px; }
   .msx-brand-link { margin-right: auto; }
   .msx-nav { display: none; }
   .msx-burger { display: inline-flex; }
 }
 
 @media (max-width: 640px) {
-  .msx-brand-link img { height: 32px; }
+  .msx-brand-link img { height: 31px; }
   .msx-btn-ghost {
     height: 36px;
     padding: 0 12px;
     font-size: 13.5px;
-    background: var(--msx-rose-soft);
-    border: 1px solid var(--msx-rose-line);
-    color: var(--msx-brand);
+    background: #f6f3f5;
+    border: 1px solid rgba(34, 15, 28, 0.08);
+    color: var(--msx-ink);
   }
   .msx-auth-group .msx-btn-solid { display: none; }
 }
@@ -4356,52 +4357,62 @@ img { max-width: 100%; }
   display: block;
 }
 
-/* ===== Compact Header Balance Pill with Circular Plus ===== */
+/* ===== Compact Header Balance Pill with Light Circular Plus ===== */
 .lk-head-bal {
-  padding: 0 8px 0 13px !important;
+  height: 36px !important;
+  padding: 0 5px 0 12px !important;
   gap: 8px !important;
-  background: var(--msx-rose-soft);
-  border: 1px solid var(--msx-rose-line);
-  color: var(--msx-brand);
+  border-radius: 999px !important;
+  background: #f6f3f5 !important;
+  border: 1px solid rgba(34, 15, 28, 0.08) !important;
+  color: var(--msx-ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
 }
 .lk-head-bal:hover {
-  background: #fde8f2;
-  border-color: var(--msx-brand);
+  background: #efeaf0 !important;
+  border-color: rgba(110, 32, 78, 0.2) !important;
+  color: var(--msx-brand) !important;
 }
 .lk-head-bal__plus {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
-  background: var(--msx-brand);
-  color: #ffffff;
+  background: #ffffff;
+  border: 1px solid rgba(110, 32, 78, 0.14);
+  color: var(--msx-brand);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  box-shadow: 0 1px 2px rgba(24, 15, 22, 0.06);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 .lk-head-bal .lk-head-bal__plus svg {
   width: 13px;
   height: 13px;
-  color: #ffffff;
+  color: currentColor;
   display: block;
 }
 .lk-head-bal:hover .lk-head-bal__plus {
-  background: var(--msx-rose);
-  transform: scale(1.06);
+  background: var(--msx-brand);
+  border-color: var(--msx-brand);
+  color: #ffffff;
 }
 @media (max-width: 640px) {
   .lk-head-bal {
-    padding: 0 7px 0 11px !important;
-    gap: 6px !important;
+    height: 34px !important;
+    padding: 0 4px 0 11px !important;
+    gap: 7px !important;
     font-size: 13px !important;
   }
   .lk-head-bal__plus {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
   .lk-head-bal .lk-head-bal__plus svg {
-    width: 12px;
-    height: 12px;
+    width: 12.5px;
+    height: 12.5px;
   }
 }
