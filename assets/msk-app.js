@@ -474,8 +474,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
 
     revealTargets.forEach(function (el) {
-      el.classList.add("msx-reveal");
-      io.observe(el);
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) {
+        el.classList.add("is-in");
+      } else {
+        el.classList.add("msx-reveal");
+        io.observe(el);
+      }
     });
+    setTimeout(function () {
+      revealTargets.forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight + 120) el.classList.add("is-in");
+      });
+    }, 500);
   }
 });

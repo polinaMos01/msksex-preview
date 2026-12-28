@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=43">
+  <link rel="stylesheet" href="assets/msk-app.css?v=44">
   
 </head>
 <body class="has-msx-tabbar">
@@ -454,7 +454,7 @@
   
   <!-- Mobile Bottom Tabbar (4 items: Главная, Поиск, Метро, Избранное) -->
   <nav class="msx-tabbar" aria-label="Мобильная навигация">
-    <a href="index.html" class="msx-tabbar-item is-active">
+    <a href="index.html" class="msx-tabbar-item">
       <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=14#msx-home"></use></svg>
       <span>Главная</span>
     </a>
@@ -462,7 +462,7 @@
       <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=14#msx-search"></use></svg>
       <span>Поиск</span>
     </button>
-    <a href="metro-search.html" class="msx-tabbar__item is-active" data-dle-href="/metro-search">
+    <a href="metro-search.html" class="msx-tabbar-item is-active" data-dle-href="/metro-search">
       <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=14#msx-metro"></use></svg>
       <span>Метро</span>
     </a>
@@ -471,7 +471,7 @@
       <span>Избранное</span>
     </a>
   </nav>
-  <script src="assets/msk-app.js?v=13" defer></script>
+  <script src="assets/msk-app.js?v=14" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -492,7 +492,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var chip = document.createElement("button");
       chip.type = "button";
       chip.className = "msx-metro-chip";
-      chip.innerHTML = "<span>" + name + "</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=14#msx-close"></use></svg>";
+      chip.innerHTML = '<span>' + name + '</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=14#msx-close"></use></svg>';
       chip.addEventListener("click", function () { selected.delete(name); updateUI(); filterCards(); });
       chipsWrap.appendChild(chip);
     });
