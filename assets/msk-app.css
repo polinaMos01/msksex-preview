@@ -2267,9 +2267,115 @@ img { max-width: 100%; }
 .lk-table td { padding: 12px; border-bottom: 1px solid var(--msx-line); color: var(--msx-ink); vertical-align: middle; }
 .lk-table tr:last-child td { border-bottom: none; }
 
-.lk-tariff-name { font-weight: 700; color: var(--msx-ink); }
-.lk-tariff-price { font-weight: 700; color: var(--msx-brand); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lk-tariff-desc { color: var(--msx-ink-2); }
+/* Tariffs 2x2 card grid (clean on both desktop & mobile) */
+.lk-tariffs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lk-tariff-card {
+  border: 1px solid var(--msx-line);
+  border-radius: var(--msx-r-lg);
+  background: var(--msx-surface-soft);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lk-tariff-card:hover {
+  border-color: var(--msx-rose-line);
+  background: #ffffff;
+}
+
+.lk-tariff-card.is-accent {
+  background: var(--msx-rose-soft);
+  border-color: var(--msx-rose-line);
+}
+
+.lk-tariff-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.lk-tariff-card__ic {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--msx-r-md);
+  background: #ffffff;
+  border: 1px solid var(--msx-line);
+  color: var(--msx-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lk-tariff-card.is-accent .lk-tariff-card__ic {
+  background: #ffffff;
+  border-color: var(--msx-rose-line);
+  color: #f59e0b;
+}
+
+.lk-tariff-card__ic svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.lk-tariff-card__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lk-tariff-card__price b {
+  font-family: var(--msx-font-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--msx-brand);
+  letter-spacing: -0.02em;
+}
+
+.lk-tariff-card__price span {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--msx-muted);
+}
+
+.lk-tariff-card__name {
+  font-family: var(--msx-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--msx-ink);
+  line-height: 1.3;
+}
+
+.lk-tariff-card__desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--msx-ink-2);
+}
+
+@media (max-width: 640px) {
+  .lk-tariffs-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .lk-tariff-card {
+    padding: 14px 15px;
+  }
+  .lk-tariff-card__price b {
+    font-size: 17px;
+  }
+}
 
 .lk-fin-date { color: var(--msx-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lk-fin-op { font-weight: 600; color: var(--msx-ink); }
