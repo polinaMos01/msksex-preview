@@ -172,13 +172,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 8. Profile gallery thumbnails switcher with soft crossfade
+  // 8. Profile gallery thumbnails & inline video switcher with soft crossfade
   var mainImg = document.querySelector("[data-msx-main-photo]");
+  var vidWrap = document.querySelector("[data-msx-video-wrap]");
+  var vidEl = document.querySelector("[data-msx-video-el]");
+
+  function hideProfileVideo() {
+    if (vidEl && !vidEl.paused) vidEl.pause();
+    if (vidWrap) vidWrap.hidden = true;
+    if (mainImg) mainImg.hidden = false;
+  }
+
   document.querySelectorAll("[data-msx-thumb]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (btn.classList.contains("is-active")) return;
-      document.querySelectorAll("[data-msx-thumb]").forEach(function (b) { b.classList.remove("is-active"); });
+      document.querySelectorAll(".msx-thumb-btn").forEach(function (b) { b.classList.remove("is-active"); });
       btn.classList.add("is-active");
+      hideProfileVideo();
       if (mainImg) {
         mainImg.classList.add("is-swapping");
         var nextSrc = btn.getAttribute("data-msx-thumb");
@@ -186,6 +195,20 @@ document.addEventListener("DOMContentLoaded", function () {
           mainImg.src = nextSrc;
           mainImg.classList.remove("is-swapping");
         }, 120);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-msx-video-trigger]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".msx-thumb-btn").forEach(function (b) { b.classList.remove("is-active"); });
+      var vidThumb = document.querySelector(".msx-thumb-btn--video");
+      if (vidThumb) vidThumb.classList.add("is-active");
+      if (mainImg) mainImg.hidden = true;
+      if (vidWrap) vidWrap.hidden = false;
+      if (vidEl) {
+        vidEl.currentTime = 0;
+        vidEl.play().catch(function () {});
       }
     });
   });
