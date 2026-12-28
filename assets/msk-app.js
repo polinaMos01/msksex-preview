@@ -1,11 +1,18 @@
 /* MSKSEX — Clean Vanilla JS (Zero SPBRelax jQuery/DLE dependencies) */
 document.addEventListener("DOMContentLoaded", function () {
-  // 1. Mobile drawer toggle
+  // 1. Mobile drawer toggle + LK mobile section dropdown toggle
   var burger = document.querySelector("[data-msx-burger]");
   var drawer = document.querySelector("[data-msx-drawer]");
   if (burger && drawer) {
     burger.addEventListener("click", function () {
       drawer.classList.toggle("is-open");
+    });
+  }
+  var lkMobToggle = document.querySelector("[data-lk-mob-toggle]");
+  if (lkMobToggle) {
+    lkMobToggle.addEventListener("click", function () {
+      var sb = lkMobToggle.closest(".lk-sidebar");
+      if (sb) sb.classList.toggle("is-menu-open");
     });
   }
 

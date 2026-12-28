@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=13">
+  <link rel="stylesheet" href="assets/msk-app.css?v=14">
 </head>
 <body>
   <div class="msx-shell">
@@ -58,6 +58,10 @@
             </div>
             <span class="lk-balance-pill__plus" aria-label="Пополнить">+</span>
           </a>
+          <button type="button" class="lk-mob-toggle" data-lk-mob-toggle>
+            <span class="lk-mob-toggle__left"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-transfer"></use></svg><span>Перевод пользователю</span></span>
+            <svg class="lk-mob-toggle__arrow" aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-chevron"></use></svg>
+          </button>
           <ul class="lk-nav">
             <li><a href="lk-profiles.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">3</span></a></li>
             <li><a href="lk-add.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-check"></use></svg><span>Добавить</span></a></li>
@@ -89,7 +93,7 @@
   <h2 class="lk-card__title">Отправить перевод</h2>
   <form data-msx-form>
     <div class="lk-form-grid">
-      <div class="lk-field"><label>E-mail или логин получателя *</label><input type="email" placeholder="partner@msksex.ru" required></div>
+      <div class="lk-field"><label>ID пользователя или E-mail *</label><input type="email" placeholder="ID 14033 или partner@msksex.ru" required></div>
       <div class="lk-field"><label>Сумма перевода (₽) *</label><input type="number" min="100" max="14500" placeholder="1000" required></div>
     </div>
     <div class="lk-field" style="margin-top:12px;"><label>Комментарий (необязательно)</label><input type="text" placeholder="За продление анкеты"></div>
@@ -134,6 +138,6 @@
       </div>
     </footer>
   </div>
-  <script src="assets/msk-app.js?v=3" defer></script>
+  <script src="assets/msk-app.js?v=4" defer></script>
 </body>
 </html>

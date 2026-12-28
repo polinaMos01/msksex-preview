@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=13">
+  <link rel="stylesheet" href="assets/msk-app.css?v=14">
 </head>
 <body>
   <div class="msx-shell">
@@ -58,6 +58,10 @@
             </div>
             <span class="lk-balance-pill__plus" aria-label="Пополнить">+</span>
           </a>
+          <button type="button" class="lk-mob-toggle" data-lk-mob-toggle>
+            <span class="lk-mob-toggle__left"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-filter"></use></svg><span>Настройки аккаунта</span></span>
+            <svg class="lk-mob-toggle__arrow" aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-chevron"></use></svg>
+          </button>
           <ul class="lk-nav">
             <li><a href="lk-profiles.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">3</span></a></li>
             <li><a href="lk-add.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=6#msx-check"></use></svg><span>Добавить</span></a></li>
@@ -90,7 +94,11 @@
   <form data-msx-form>
     <div class="lk-form-grid">
       <div class="lk-field"><label>E-mail (логин)</label><input type="email" value="vip.moscow@msksex.ru"></div>
-      <div class="lk-field"><label>Telegram для уведомлений</label><input type="text" value="@vip_moscow_admin"></div>
+      <div class="lk-field"><label>Ник (для чёрного списка)</label><input type="text" value="moscow_vip"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+      <label class="msx-flt-opt" style="padding:4px 0;"><input type="checkbox" checked><span>Сообщения о балансе (напоминания о пополнении)</span></label>
+      <label class="msx-flt-opt" style="padding:4px 0;"><input type="checkbox" checked><span>Уведомления об отзывах на ваши анкеты</span></label>
     </div>
     <div style="margin-top:14px;">
       <button type="submit" class="msx-btn-solid" style="height:44px;padding:0 22px;">Сохранить настройки</button>
@@ -100,11 +108,12 @@
 </div>
 
 <div class="lk-card">
-  <h2 class="lk-card__title">Безопасность</h2>
+  <h2 class="lk-card__title">Смена пароля</h2>
   <form data-msx-form>
+    <div class="lk-field" style="margin-bottom:14px;"><label>Старый пароль</label><input type="password" placeholder="Введите текущий пароль" required></div>
     <div class="lk-form-grid">
       <div class="lk-field"><label>Новый пароль</label><input type="password" placeholder="Минимум 6 символов" required></div>
-      <div class="lk-field"><label>Повторите пароль</label><input type="password" placeholder="Повторите новый пароль" required></div>
+      <div class="lk-field"><label>Новый пароль ещё раз</label><input type="password" placeholder="Повторите новый пароль" required></div>
     </div>
     <div style="margin-top:14px;">
       <button type="submit" class="msx-btn-outline" style="height:44px;padding:0 22px;">Обновить пароль</button>
@@ -134,6 +143,6 @@
       </div>
     </footer>
   </div>
-  <script src="assets/msk-app.js?v=3" defer></script>
+  <script src="assets/msk-app.js?v=4" defer></script>
 </body>
 </html>
