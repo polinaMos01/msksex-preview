@@ -256,6 +256,42 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // 11b. Phone mask +7 (___) ___-__-__ on all input[type="tel"] (zero letters allowed)
+  function formatRuPhone(raw) {
+    var d = raw.replace(/\D/g, "");
+    if (!d) return "";
+    if (d[0] === "8" || d[0] === "7") d = d.slice(1);
+    d = d.slice(0, 10);
+    var out = "+7";
+    if (d.length > 0) out += " (" + d.slice(0, 3);
+    if (d.length >= 3) out += ")";
+    if (d.length > 3) out += " " + d.slice(3, 6);
+    if (d.length > 6) out += "-" + d.slice(6, 8);
+    if (d.length > 8) out += "-" + d.slice(8, 10);
+    return out;
+  }
+  document.querySelectorAll('input[type="tel"]').forEach(function (inp) {
+    inp.setAttribute("inputmode", "tel");
+    inp.setAttribute("maxlength", "18");
+    inp.addEventListener("input", function () {
+      inp.value = formatRuPhone(inp.value);
+    });
+    inp.addEventListener("focus", function () {
+      if (!inp.value) inp.value = "+7 (";
+    });
+    inp.addEventListener("blur", function () {
+      if (inp.value === "+7 (" || inp.value === "+7") inp.value = "";
+    });
+  });
+
+  // 11c. Telegram @username mask (Latin, digits, underscore only)
+  document.querySelectorAll('input[placeholder*="@username"], input[data-msx-tg]').forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      var clean = inp.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 32);
+      inp.value = clean ? ("@" + clean) : "";
+    });
+  });
+
   // 12. Clean date mask DD.MM.YYYY & time mask HH:MM
   function bindDateTimeMasks(root) {
     (root || document).querySelectorAll("input[data-msx-date]").forEach(function (inp) {
