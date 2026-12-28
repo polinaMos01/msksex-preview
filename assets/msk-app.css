@@ -4344,7 +4344,13 @@ img { max-width: 100%; }
 .lk-head-bal {
   padding: 0 8px 0 13px !important;
   gap: 8px !important;
-  font-variant-numeric: tabular-nums;
+  background: var(--msx-rose-soft);
+  border: 1px solid var(--msx-rose-line);
+  color: var(--msx-brand);
+}
+.lk-head-bal:hover {
+  background: #fde8f2;
+  border-color: var(--msx-brand);
 }
 .lk-head-bal__plus {
   width: 22px;
@@ -4358,9 +4364,10 @@ img { max-width: 100%; }
   flex-shrink: 0;
   transition: background-color 0.16s ease, transform 0.16s ease;
 }
-.lk-head-bal__plus svg {
+.lk-head-bal .lk-head-bal__plus svg {
   width: 13px;
   height: 13px;
+  color: #ffffff;
   display: block;
 }
 .lk-head-bal:hover .lk-head-bal__plus {
@@ -4369,7 +4376,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 640px) {
   .lk-head-bal {
-    padding: 0 6px 0 10px !important;
+    padding: 0 7px 0 11px !important;
     gap: 6px !important;
     font-size: 13px !important;
   }
@@ -4377,7 +4384,7 @@ img { max-width: 100%; }
     width: 20px;
     height: 20px;
   }
-  .lk-head-bal__plus svg {
+  .lk-head-bal .lk-head-bal__plus svg {
     width: 12px;
     height: 12px;
   }
