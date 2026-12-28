@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=22">
+  <link rel="stylesheet" href="assets/msk-app.css?v=23">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
   <div class="msx-shell">
@@ -28,7 +30,7 @@
         </nav>
         <div class="msx-auth-group">
           <a href="lk-balance.html" class="msx-btn-ghost"><span>14 500 ₽</span></a>
-          <a href="lk-profiles.html" class="msx-btn-solid"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-user"></use></svg><span>Кабинет</span></a>
+          <a href="lk-profiles.html" class="msx-btn-solid"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-user"></use></svg><span>Кабинет</span></a>
         </div>
         <button type="button" class="msx-burger" data-msx-burger aria-label="Меню">
           <span></span><span></span><span></span>
@@ -36,7 +38,7 @@
       </div>
       <div class="msx-drawer" data-msx-drawer>
         <ul>
-          <li><a href="lk-profiles.html">Мои анкеты (3)</a></li>
+          <li><a href="lk-profiles.html">Мои анкеты (4)</a></li>
           <li><a href="lk-add.html">Добавить анкету</a></li>
           <li><a href="lk-balance.html">Тарифы и пополнение</a></li>
           <li><a href="lk-finance.html">Статистика операций</a></li>
@@ -57,23 +59,23 @@
               <div class="lk-balance-pill__label">Баланс кабинета</div>
               <div class="lk-balance-pill__sum">14 500 ₽</div>
             </div>
-            <span class="lk-balance-pill__plus" aria-label="Пополнить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-plus"></use></svg></span>
+            <span class="lk-balance-pill__plus" aria-label="Пополнить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-plus"></use></svg></span>
           </a>
           <button type="button" class="lk-mob-toggle" data-lk-mob-toggle>
-            <span class="lk-mob-toggle__left"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-plus"></use></svg><span>Добавить анкету</span></span>
-            <svg class="lk-mob-toggle__arrow" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-chevron"></use></svg>
+            <span class="lk-mob-toggle__left"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-plus"></use></svg><span>Добавить анкету</span></span>
+            <svg class="lk-mob-toggle__arrow" aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chevron"></use></svg>
           </button>
           <ul class="lk-nav">
-            <li><a href="lk-profiles.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">3</span></a></li>
-            <li><a href="lk-add.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-plus"></use></svg><span>Добавить</span></a></li>
-            <li><a href="lk-balance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-wallet"></use></svg><span>Тарифы</span></a></li>
-            <li><a href="lk-finance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-chart"></use></svg><span>Статистика</span></a></li>
-            <li><a href="lk-messages.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-chat"></use></svg><span>Сообщения</span><span class="lk-nav-badge">1</span></a></li>
-            <li><a href="lk-blacklist.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-shield"></use></svg><span>ЧС</span></a></li>
-            <li><a href="lk-transfer.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-transfer"></use></svg><span>Перевод</span></a></li>
-            <li><a href="lk-settings.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-filter"></use></svg><span>Настройки</span></a></li>
+            <li><a href="lk-profiles.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">3</span></a></li>
+            <li><a href="lk-add.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-plus"></use></svg><span>Добавить</span></a></li>
+            <li><a href="lk-balance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-wallet"></use></svg><span>Тарифы</span></a></li>
+            <li><a href="lk-finance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chart"></use></svg><span>Статистика</span></a></li>
+            <li><a href="lk-messages.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chat"></use></svg><span>Сообщения</span><span class="lk-nav-badge">1</span></a></li>
+            <li><a href="lk-blacklist.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-shield"></use></svg><span>ЧС</span></a></li>
+            <li><a href="lk-transfer.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-transfer"></use></svg><span>Перевод</span></a></li>
+            <li><a href="lk-settings.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-filter"></use></svg><span>Настройки</span></a></li>
             <li class="lk-nav__sep"></li>
-            <li class="lk-nav__site"><a href="index.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-login"></use></svg><span>На сайт</span></a></li>
+            <li class="lk-nav__site"><a href="index.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-login"></use></svg><span>На сайт</span></a></li>
           </ul>
           <div class="lk-account-meta">
             Аккаунт рекламодателя:
@@ -88,67 +90,395 @@
     <h1 class="lk-head__title">Добавление анкеты</h1>
     <p class="lk-head__sub">Заполните данные и загрузите фото — проверка занимает до 2 часов</p>
   </div>
-  <a href="lk-profiles.html" class="msx-btn-outline"><svg style="width:15px;height:15px;display:inline-block;vertical-align:-2px;" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-arrow-left"></use></svg> К моим анкетам</a>
+  <a href="lk-profiles.html" class="msx-btn-outline"><svg style="width:15px;height:15px;display:inline-block;vertical-align:-2px;" aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-arrow-left"></use></svg> К моим анкетам</a>
 </div>
 
 <form data-msx-form style="display:flex;flex-direction:column;gap:16px;">
+  <!-- 1. Категория анкеты -->
   <div class="lk-card">
-    <h2 class="lk-card__title">1. Основное и контакты</h2>
+    <h2 class="lk-card__title">1. Выберите подходящую категорию</h2>
+    <div class="lk-cat-list">
+      <label class="lk-cat-opt">
+        <input type="radio" name="lk_category" value="standard">
+        <div class="lk-cat-opt__name">Стандартная анкета (для салонов)</div>
+        <div class="lk-cat-opt__desc">Стандартное размещение в&nbsp;каталоге для&nbsp;анкет салонов и&nbsp;менеджеров.</div>
+      </label>
+      <label class="lk-cat-opt">
+        <input type="radio" name="lk_category" value="indi" checked>
+        <div class="lk-cat-opt__name">Индивидуалка</div>
+        <div class="lk-cat-opt__desc">Только реальные инди или&nbsp;индивидуалки, которые работают через менеджера у&nbsp;себя в&nbsp;апартаментах. Менеджерам запрещено обманывать клиентов и&nbsp;подсовывать других девушек! Запрещено отмечать этот пункт для&nbsp;анкет салонов где несколько девушек на&nbsp;выбор — иначе блокировка аккаунта.</div>
+      </label>
+      <label class="lk-cat-opt">
+        <input type="radio" name="lk_category" value="massage">
+        <div class="lk-cat-opt__name">Массажистка</div>
+        <div class="lk-cat-opt__desc">Для&nbsp;анкет массажисток, не&nbsp;оказывающих интим-услуги (секс, минет), обязательно отмечайте этот пункт. Иначе блокировка вашего аккаунта.</div>
+      </label>
+      <label class="lk-cat-opt">
+        <input type="radio" name="lk_category" value="agency">
+        <div class="lk-cat-opt__name">Агентство</div>
+        <div class="lk-cat-opt__desc">Важно! Анкета должна быть оформлена как&nbsp;анкета агентства (салона): название салона, рекламные фотографии и/или фото нескольких девушек и&nbsp;специальное описание. Для&nbsp;обычных анкет не&nbsp;нужно отмечать этот пункт.</div>
+      </label>
+    </div>
+  </div>
+
+  <!-- 2. Основное и контакты -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">2. Основное и контакты</h2>
     <div class="lk-form-grid">
       <div class="lk-field"><label>Имя в анкете *</label><input type="text" placeholder="Например, Кира" required></div>
       <div class="lk-field"><label>Телефон *</label><input type="tel" placeholder="+7 (999) 000-00-00" required></div>
       <div class="lk-field"><label>Telegram</label><input type="text" placeholder="@username"></div>
+      <div class="lk-field"><label>WhatsApp</label><input type="tel" placeholder="+7 (999) 000-00-00"></div>
       <div class="lk-field"><label>MAX (ссылка или ник)</label><input type="text" placeholder="max.ru/u/..."></div>
+      <div class="lk-field"><label>Удобное время для звонка</label><div class="msx-sort lk-dd" data-msx-sort><button type="button" class="msx-sort-btn"><span data-msx-sort-label>Круглосуточно</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li class="is-selected">Круглосуточно</li><li>С 10:00 до 23:00</li><li>С 12:00 до 02:00</li><li>Только вечером (с 18:00)</li><li>Только сообщения в мессенджеры</li></ul></div></div>
     </div>
     <div class="lk-form-grid lk-form-grid--4" style="margin-top:14px;">
       <div class="lk-field"><label>Возраст *</label><input type="number" min="18" max="60" placeholder="22" required></div>
       <div class="lk-field"><label>Рост (см) *</label><input type="number" min="145" max="200" placeholder="168" required></div>
       <div class="lk-field"><label>Вес (кг) *</label><input type="number" min="38" max="120" placeholder="51" required></div>
-      <div class="lk-field"><label>Грудь *</label><div class="msx-sort lk-dd" data-msx-sort><button type="button" class="msx-sort-btn"><span data-msx-sort-label>3</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li>1</li><li>2</li><li class="is-selected">3</li><li>4</li><li>5+</li></ul></div></div>
+      <div class="lk-field"><label>Грудь *</label><div class="msx-sort lk-dd" data-msx-sort><button type="button" class="msx-sort-btn"><span data-msx-sort-label>3</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li>1</li><li>2</li><li class="is-selected">3</li><li>4</li><li>5+</li></ul></div></div>
     </div>
   </div>
 
+  <!-- 3. Локация в Москве -->
   <div class="lk-card">
-    <h2 class="lk-card__title">2. Локация в Москве</h2>
-    <div class="lk-form-grid">
-      <div class="lk-field"><label>Округ</label><div class="msx-sort lk-dd" data-msx-sort><button type="button" class="msx-sort-btn"><span data-msx-sort-label>ЦАО (Центральный)</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li class="is-selected">ЦАО (Центральный)</li><li>ЗАО (Западный)</li><li>САО (Северный)</li><li>ЮЗАО (Юго-Западный)</li></ul></div></div>
-      <div class="lk-field"><label>Станция метро *</label><div class="msx-sort lk-dd" data-msx-sort><button type="button" class="msx-sort-btn"><span data-msx-sort-label>Тверская</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li class="is-selected">Тверская</li><li>Арбатская</li><li>Маяковская</li><li>Смоленская</li><li>Деловой центр</li></ul></div></div>
+    <h2 class="lk-card__title">3. Локация в Москве</h2>
+    <div class="lk-form-grid lk-form-grid--3">
+      <div class="lk-field"><label>Округ</label><div class="msx-sort lk-dd" data-msx-sort><button type="button" class="msx-sort-btn"><span data-msx-sort-label>ЦАО (Центральный)</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li class="is-selected">ЦАО (Центральный)</li><li>ЗАО (Западный)</li><li>САО (Северный)</li><li>ЮЗАО (Юго-Западный)</li><li>СВАО (Северо-Восточный)</li><li>ВАО (Восточный)</li><li>ЮВАО (Юго-Восточный)</li><li>ЮАО (Южный)</li><li>СЗАО (Северо-Западный)</li></ul></div></div>
+      <div class="lk-field"><label>Станция метро *</label><div class="msx-sort lk-dd" data-msx-sort id="lkMetroSelect"><button type="button" class="msx-sort-btn"><span data-msx-sort-label>Тверская</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chevron"></use></svg></button><ul class="msx-sort-menu"><li class="is-selected">Тверская</li><li>Арбатская</li><li>Маяковская</li><li>Смоленская</li><li>Деловой центр</li><li>Белорусская</li><li>Павелецкая</li><li>Китай-город</li></ul></div></div>
+      <div class="lk-field" id="lkMetroWalkWrap"><label>Пешком от метро (мин)</label><input type="number" min="1" max="60" value="5" placeholder="Например, 5"></div>
     </div>
   </div>
 
+  <!-- 4. Тарифы -->
   <div class="lk-card">
-    <h2 class="lk-card__title">3. Тарифы (₽)</h2>
+    <h2 class="lk-card__title">4. Тарифы (₽)</h2>
+    <div class="lk-tariff-sub">Днём</div>
     <div class="lk-form-grid lk-form-grid--4">
       <div class="lk-field"><label>1 час (у меня)</label><input type="number" placeholder="15000"></div>
       <div class="lk-field"><label>1 час (выезд)</label><input type="number" placeholder="18000"></div>
       <div class="lk-field"><label>2 часа (у меня)</label><input type="number" placeholder="28000"></div>
-      <div class="lk-field"><label>Ночь (у меня)</label><input type="number" placeholder="55000"></div>
+      <div class="lk-field"><label>2 часа (выезд)</label><input type="number" placeholder="32000"></div>
     </div>
-    <div class="lk-form-grid" style="margin-top:12px;">
+    <div class="lk-tariff-sub" style="margin-top:16px;">Ночью</div>
+    <div class="lk-form-grid lk-form-grid--4">
+      <div class="lk-field"><label>1 час (у меня)</label><input type="number" placeholder="18000"></div>
+      <div class="lk-field"><label>1 час (выезд)</label><input type="number" placeholder="20000"></div>
+      <div class="lk-field"><label>Ночь (у меня)</label><input type="number" placeholder="55000"></div>
+      <div class="lk-field"><label>Ночь (выезд)</label><input type="number" placeholder="65000"></div>
+    </div>
+    <div class="lk-form-grid" style="margin-top:16px;">
       <div class="lk-field"><label>Экспресс (30 мин)</label><input type="number" placeholder="10000"></div>
       <div class="lk-field"><label>Комментарий к тарифам</label><textarea style="min-height:44px;height:44px;padding:10px 14px;" placeholder="Если у вас есть предоплата или комментарии по оплате — сообщение отобразится в разделе Тарифы"></textarea></div>
     </div>
   </div>
 
+  <!-- 5. Услуги -->
   <div class="lk-card">
-    <h2 class="lk-card__title">4. Фотографии</h2>
-    <label class="lk-upload-zone">
-      <input type="file" multiple accept="image/*" style="display:none;">
-      Нажмите, чтобы выбрать фото (до 15 шт., JPG/PNG/WEBP)
-      <div style="font-size:12.5px;color:var(--msx-muted);margin-top:4px;font-weight:400;">Первое фото станет обложкой в каталоге</div>
-    </label>
+    <h2 class="lk-card__title">5. Услуги</h2>
+    <p class="lk-card__hint">Отметьте доступные услуги и при необходимости укажите доплату в рублях</p>
+    <div class="lk-srv-groups">
+      <div class="lk-srv-group">
+        <h3>Секс</h3>
+        <div class="lk-srv-list">
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Классический секс</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Анальный секс</span><input type="number" class="lk-srv-extra" value="5000" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox"><span>Групповой (МЖМ / ЖМЖ)</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox"><span>Лесби-шоу</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Ролевые игры и костюмы</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+        </div>
+      </div>
+      <div class="lk-srv-group">
+        <h3>Ласки и оральные</h3>
+        <div class="lk-srv-list">
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Минет в презервативе</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Минет без резинки (МБР)</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Глубокий минет</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Кунилингус</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Поцелуи (GFE)</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+        </div>
+      </div>
+      <div class="lk-srv-group">
+        <h3>Массаж и доп.</h3>
+        <div class="lk-srv-list">
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Эротический массаж</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox"><span>Расслабляющий массаж</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox" checked><span>Сопровождение / Эскорт</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox"><span>Лёгкий БДСМ / Фетиш</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+          <label class="lk-srv-row"><input type="checkbox"><span>Игрушки / Страпон</span><input type="number" class="lk-srv-extra" placeholder="+ ₽"></label>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <!-- 6. Теги -->
   <div class="lk-card">
-    <h2 class="lk-card__title">5. О себе</h2>
+    <h2 class="lk-card__title">6. Теги и особенности</h2>
+    <div class="lk-tags-picker">
+      <label class="lk-tag-pill"><input type="checkbox" checked><span>Индивидуалка</span></label>
+      <label class="lk-tag-pill"><input type="checkbox" checked><span>Апартаменты</span></label>
+      <label class="lk-tag-pill"><input type="checkbox" checked><span>Выезд</span></label>
+      <label class="lk-tag-pill"><input type="checkbox" checked><span>Круглосуточно</span></label>
+      <label class="lk-tag-pill"><input type="checkbox" checked><span>Целуюсь</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>В чулках</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>Эскорт</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>GFE</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>С подругой</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>Отель</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>Массаж</span></label>
+      <label class="lk-tag-pill"><input type="checkbox"><span>Без силикона</span></label>
+    </div>
+  </div>
+
+  <!-- 7. Фото -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">7. Фотографии анкеты</h2>
+    <div class="lk-media-split">
+      <label class="lk-upload-zone lk-upload-zone--rich">
+        <input type="file" id="lkPhotosInput" multiple accept="image/*" style="display:none;">
+        <span class="lk-upload-ic" aria-hidden="true"><svg><use href="assets/msk-icons.svg?v=12#msx-upload"></use></svg></span>
+        <b>Нажмите, чтобы загрузить фотографии</b>
+        <span>Можно выбрать до 30 фото (JPG, PNG, WEBP)</span>
+      </label>
+      <ul class="lk-media-rules">
+        <li>Минимальное количество фото — <b>3</b>, максимальное — <b>30</b>.</li>
+        <li>Минимальное разрешение — <b>500 px</b>.</li>
+        <li>Допускаются к размещению только фотографии хорошего качества.</li>
+        <li>На фотографиях не должно быть водяных знаков и логотипов других сайтов.</li>
+        <li>На фотографиях не должны откровенно демонстрироваться гениталии.</li>
+        <li>На всех фотографиях должна быть одна и та же девушка!</li>
+      </ul>
+    </div>
+
+    <div class="lk-gallery-mgr">
+      <div class="lk-gallery-mgr__list">
+        <div class="lk-gallery-mgr__head">
+          <h3>Загруженные фотографии</h3>
+          <p>Перетаскивайте фото за иконку слева сверху, чтобы менять порядок, или выберите обложку кнопкой «Главная».</p>
+        </div>
+        <div class="lk-photo-grid" id="lkPhotoGrid">
+          <div class="lk-photo-tile is-main" draggable="true" data-src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_3.jpg">
+            <img src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_3.jpg" alt="Фото 1">
+            <span class="lk-photo-drag" title="Перетащить для изменения порядка"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-grip"></use></svg></span>
+            <button type="button" class="lk-photo-del" title="Удалить фото" aria-label="Удалить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-close"></use></svg></button>
+            <button type="button" class="lk-photo-main-btn"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-star"></use></svg><span>Главная</span></button>
+          </div>
+          <div class="lk-photo-tile" draggable="true" data-src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_4.jpg">
+            <img src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_4.jpg" alt="Фото 2">
+            <span class="lk-photo-drag" title="Перетащить для изменения порядка"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-grip"></use></svg></span>
+            <button type="button" class="lk-photo-del" title="Удалить фото" aria-label="Удалить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-close"></use></svg></button>
+            <button type="button" class="lk-photo-main-btn"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-star"></use></svg><span>Сделать главной</span></button>
+          </div>
+          <div class="lk-photo-tile" draggable="true" data-src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_5.jpg">
+            <img src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_5.jpg" alt="Фото 3">
+            <span class="lk-photo-drag" title="Перетащить для изменения порядка"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-grip"></use></svg></span>
+            <button type="button" class="lk-photo-del" title="Удалить фото" aria-label="Удалить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-close"></use></svg></button>
+            <button type="button" class="lk-photo-main-btn"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-star"></use></svg><span>Сделать главной</span></button>
+          </div>
+          <div class="lk-photo-tile" draggable="true" data-src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_6.jpg">
+            <img src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_6.jpg" alt="Фото 4">
+            <span class="lk-photo-drag" title="Перетащить для изменения порядка"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-grip"></use></svg></span>
+            <button type="button" class="lk-photo-del" title="Удалить фото" aria-label="Удалить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-close"></use></svg></button>
+            <button type="button" class="lk-photo-main-btn"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-star"></use></svg><span>Сделать главной</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="lk-gallery-mgr__avatar">
+        <h3>Главная фотография</h3>
+        <div class="lk-avatar-preview">
+          <img id="lkMainAvatarImg" src="https://test.spbrelax.in/uploads/posts/2026-11/1793522653_3.jpg" alt="Главная фотография">
+          <span class="lk-avatar-badge">Обложка в каталоге</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Фотографии без ретуши -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">8. Фотографии без ретуши</h2>
+    <div class="lk-media-split">
+      <label class="lk-upload-zone lk-upload-zone--rich">
+        <input type="file" multiple accept="image/*" style="display:none;">
+        <span class="lk-upload-ic" aria-hidden="true"><svg><use href="assets/msk-icons.svg?v=12#msx-upload"></use></svg></span>
+        <b>Загрузить фотографии без обработки</b>
+        <span>Минимум 3 фото (для модератора)</span>
+      </label>
+      <div class="lk-media-note">
+        Если на ваших фотографиях лицо закрыто или слишком сильная обработка, вам необходимо загрузить <b>минимум 3 фото</b> из фотосессии без обработки с открытым лицом. Эти фотографии видит только модератор — на сайте они не публикуются.
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Видеопроходка -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">9. Видеопроходка для подтверждения фотографий <span style="color:var(--msx-rose);font-size:13px;font-weight:600;">(обязательно)</span></h2>
+    <div class="lk-media-split">
+      <label class="lk-upload-zone lk-upload-zone--rich">
+        <input type="file" accept="video/mp4,video/quicktime,video/webm" style="display:none;">
+        <span class="lk-upload-ic" aria-hidden="true"><svg><use href="assets/msk-icons.svg?v=12#msx-upload"></use></svg></span>
+        <b>Нажмите, чтобы загрузить проверочное видео</b>
+        <span>Максимум 1 файл, до 150 МБ</span>
+      </label>
+      <div class="lk-media-rules-text">
+        <p>Для подтверждения фотографий и получения значка <b>«Фото проверено»</b> загрузите проверочное видео-проходку с девушкой, чью анкету размещаете на сайте.</p>
+        <p>Длительность ролика: <b>15–20 секунд</b>. Размер файла до <b>150 МБ</b>.</p>
+        <p>На видео девушка должна быть в белье в полный рост, в руках — листок А4, на котором написано: <b>«MSKSEX и сегодняшняя дата»</b>.</p>
+        <p>Девушка должна пройтись, сделать обзор сзади и оборот без замедлений. Разница с фотографиями в анкете не должна быть сильной. Дата на видеопроходке действительна 7 дней.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Видео для страницы анкеты -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">10. Видео для страницы анкеты <span style="color:var(--msx-muted);font-size:13px;font-weight:500;">(рекомендуем)</span></h2>
+    <div class="lk-media-split">
+      <label class="lk-upload-zone lk-upload-zone--rich">
+        <input type="file" accept="video/mp4,video/quicktime,video/webm" style="display:none;">
+        <span class="lk-upload-ic" aria-hidden="true"><svg><use href="assets/msk-icons.svg?v=12#msx-upload"></use></svg></span>
+        <b>Нажмите, чтобы загрузить видео</b>
+        <span>Максимум 1 файл (mp4, mov, webm)</span>
+      </label>
+      <div class="lk-media-rules-text">
+        <p>Видео воспроизводится в формате <b>mp4, mov, webm</b>. Размер файла до <b>150 МБ</b>.</p>
+        <p>Видео выводится только на анкетах с подтверждёнными фотографиями.</p>
+        <p style="color:var(--msx-brand);font-weight:600;">Не следует сюда загружать проверочное видео!</p>
+        <p>Из-за наложения водяного знака обработка видео может занять несколько минут.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Местоположение на карте -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">11. Местоположение на карте Москвы</h2>
+    <div class="lk-map-search-row">
+      <div class="lk-field" style="flex:1;"><label>Укажите ваш адрес или ближайшую улицу</label><input type="text" id="lkAddrInput" placeholder="Москва, ул. Тверская, д. 12"></div>
+      <button type="button" class="msx-btn-solid" id="lkAddrSearchBtn" style="height:42px;padding:0 22px;">Поиск</button>
+    </div>
+    <div id="lkAddMap" class="lk-add-map"></div>
+    <p style="margin:8px 0 0;font-size:12.5px;color:var(--msx-muted);">Нажмите на карту Москвы, чтобы поставить или переместить метку расположения анкеты.</p>
+  </div>
+
+  <!-- 12. О себе -->
+  <div class="lk-card">
+    <h2 class="lk-card__title">12. О себе</h2>
     <div class="lk-field"><textarea placeholder="Расскажите об атмосфере встречи, предпочтениях и условиях..."></textarea></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-      <button type="submit" class="msx-btn-solid" style="height:44px;padding:0 22px;">Отправить на модерацию</button>
+      <button type="submit" class="msx-btn-solid" style="height:44px;padding:0 24px;">Отправить на модерацию</button>
       <a href="lk-profiles.html" class="msx-btn-outline" style="height:44px;padding:0 22px;">Отмена</a>
     </div>
     <div class="msx-ok-msg">Анкета отправлена на модерацию — обычно проверка занимает до 2 часов.</div>
   </div>
 </form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var grid = document.getElementById("lkPhotoGrid");
+  var mainImg = document.getElementById("lkMainAvatarImg");
+  var fileInp = document.getElementById("lkPhotosInput");
+  var dragged = null;
+
+  function bindTile(tile) {
+    if (tile.dataset.bound) return;
+    tile.dataset.bound = "1";
+    var mainBtn = tile.querySelector(".lk-photo-main-btn");
+    var delBtn = tile.querySelector(".lk-photo-del");
+    if (mainBtn) {
+      mainBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        grid.querySelectorAll(".lk-photo-tile").forEach(function (t) {
+          t.classList.remove("is-main");
+          var sp = t.querySelector(".lk-photo-main-btn span");
+          if (sp) sp.textContent = "Сделать главной";
+        });
+        tile.classList.add("is-main");
+        var sp = tile.querySelector(".lk-photo-main-btn span");
+        if (sp) sp.textContent = "Главная";
+        if (mainImg) mainImg.src = tile.getAttribute("data-src");
+        if (window.msxShowToast) window.msxShowToast("Главная фотография обновлена");
+      });
+    }
+    if (delBtn) {
+      delBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var wasMain = tile.classList.contains("is-main");
+        tile.remove();
+        if (wasMain) {
+          var first = grid.querySelector(".lk-photo-tile");
+          if (first) first.querySelector(".lk-photo-main-btn").click();
+        }
+        if (window.msxShowToast) window.msxShowToast("Фото удалено");
+      });
+    }
+    tile.addEventListener("dragstart", function () {
+      dragged = tile;
+      tile.classList.add("is-dragging");
+    });
+    tile.addEventListener("dragend", function () {
+      tile.classList.remove("is-dragging");
+      dragged = null;
+    });
+    tile.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      if (!dragged || dragged === tile) return;
+      var rect = tile.getBoundingClientRect();
+      var after = (e.clientX - rect.left) > rect.width / 2;
+      grid.insertBefore(dragged, after ? tile.nextSibling : tile);
+    });
+  }
+
+  if (grid) {
+    grid.querySelectorAll(".lk-photo-tile").forEach(bindTile);
+  }
+
+  if (fileInp && grid) {
+    fileInp.addEventListener("change", function () {
+      Array.from(fileInp.files || []).forEach(function (file) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var tile = document.createElement("div");
+          tile.className = "lk-photo-tile";
+          tile.setAttribute("draggable", "true");
+          tile.setAttribute("data-src", ev.target.result);
+          tile.innerHTML =
+            '<img src="' + ev.target.result + '" alt="Новое фото">' +
+            '<span class="lk-photo-drag" title="Перетащить для изменения порядка"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-grip"></use></svg></span>' +
+            '<button type="button" class="lk-photo-del" title="Удалить фото" aria-label="Удалить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-close"></use></svg></button>' +
+            '<button type="button" class="lk-photo-main-btn"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-star"></use></svg><span>Сделать главной</span></button>';
+          grid.appendChild(tile);
+          bindTile(tile);
+        };
+        reader.readAsDataURL(file);
+      });
+      if (window.msxShowToast && fileInp.files.length) window.msxShowToast("Загружено фото: " + fileInp.files.length);
+    });
+  }
+
+  var mapEl = document.getElementById("lkAddMap");
+  if (mapEl && window.L) {
+    var map = L.map(mapEl, { zoomControl: false }).setView([55.764, 37.606], 13);
+    L.tileLayer("https://tile2.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1&ts=online_hd", { maxZoom: 18, tileSize: 256 }).addTo(map);
+    var pinIcon = L.divIcon({
+      className: "lk-map-pin-wrap",
+      html: '<div class="lk-map-pin"></div>',
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    });
+    var marker = L.marker([55.764, 37.606], { icon: pinIcon, draggable: true }).addTo(map);
+    map.on("click", function (e) {
+      marker.setLatLng(e.latlng);
+      if (window.msxShowToast) window.msxShowToast("Точка на карте Москвы обновлена");
+    });
+    var addrBtn = document.getElementById("lkAddrSearchBtn");
+    if (addrBtn) {
+      addrBtn.addEventListener("click", function () {
+        map.setView([55.758, 37.612], 14);
+        marker.setLatLng([55.758, 37.612]);
+        if (window.msxShowToast) window.msxShowToast("Адрес найден на карте Москвы");
+      });
+    }
+  }
+});
+</script>
 
         </div>
       </div>
@@ -171,6 +501,6 @@
       </div>
     </footer>
   </div>
-  <script src="assets/msk-app.js?v=7" defer></script>
+  <script src="assets/msk-app.js?v=8" defer></script>
 </body>
 </html>

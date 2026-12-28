@@ -233,15 +233,165 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 12. Clean date mask DD.MM.YYYY (replaces ugly native datepicker)
-  document.querySelectorAll("input[data-msx-date]").forEach(function (inp) {
-    inp.setAttribute("inputmode", "numeric");
-    inp.setAttribute("maxlength", "10");
-    inp.addEventListener("input", function () {
-      var d = inp.value.replace(/\D/g, "").slice(0, 8);
-      if (d.length > 4) inp.value = d.slice(0, 2) + "." + d.slice(2, 4) + "." + d.slice(4);
-      else if (d.length > 2) inp.value = d.slice(0, 2) + "." + d.slice(2);
-      else inp.value = d;
+  // 12. Clean date mask DD.MM.YYYY & time mask HH:MM
+  function bindDateTimeMasks(root) {
+    (root || document).querySelectorAll("input[data-msx-date]").forEach(function (inp) {
+      if (inp.dataset.maskBound) return;
+      inp.dataset.maskBound = "1";
+      inp.setAttribute("inputmode", "numeric");
+      inp.setAttribute("maxlength", "10");
+      inp.addEventListener("input", function () {
+        var d = inp.value.replace(/\D/g, "").slice(0, 8);
+        if (d.length > 4) inp.value = d.slice(0, 2) + "." + d.slice(2, 4) + "." + d.slice(4);
+        else if (d.length > 2) inp.value = d.slice(0, 2) + "." + d.slice(2);
+        else inp.value = d;
+      });
     });
-  });
+    (root || document).querySelectorAll("input[data-msx-time]").forEach(function (inp) {
+      if (inp.dataset.maskBound) return;
+      inp.dataset.maskBound = "1";
+      inp.setAttribute("inputmode", "numeric");
+      inp.setAttribute("maxlength", "5");
+      inp.addEventListener("input", function () {
+        var d = inp.value.replace(/\D/g, "").slice(0, 4);
+        if (d.length > 2) inp.value = d.slice(0, 2) + ":" + d.slice(2);
+        else inp.value = d;
+      });
+    });
+  }
+  bindDateTimeMasks(document);
+  window.msxBindMasks = bindDateTimeMasks;
+  window.msxShowToast = showToast;
+
+  // 13. Catalog Filter: live counts, Reset / Show (N) buttons, active filter chips & live card filtering
+  var fltBarEl = document.querySelector("[data-msx-flt-bar]");
+  var chipsBarEl = document.querySelector("[data-msx-active-chips]");
+  var gridEl = document.querySelector(".msx-catalog .msx-grid");
+  if (fltBarEl && chipsBarEl && gridEl) {
+    var totalEl = fltBarEl.querySelector("[data-msx-flt-total]");
+    var resetBtn = fltBarEl.querySelector("[data-msx-flt-reset]");
+    var applyBtn = fltBarEl.querySelector("[data-msx-flt-apply]");
+    var catCountSpan = document.querySelector(".msx-cat-count span:last-child");
+    var baseTotal = 756;
+
+    function pluralAnket(n) {
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return n + " анкета";
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return n + " анкеты";
+      return n + " анкет";
+    }
+
+    function getCheckedItems() {
+      var res = [];
+      fltBarEl.querySelectorAll(".msx-flt-item").forEach(function (item) {
+        var group = item.getAttribute("data-flt-group") || "";
+        item.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
+          res.push({
+            cb: cb,
+            group: group,
+            val: cb.getAttribute("data-flt-val") || cb.parentNode.textContent.trim(),
+            cnt: parseInt(cb.getAttribute("data-flt-count") || "18", 10)
+          });
+        });
+      });
+      return res;
+    }
+
+    function estimateCount(checked) {
+      if (!checked.length) return baseTotal;
+      var byGroup = {};
+      checked.forEach(function (c) {
+        byGroup[c.group] = (byGroup[c.group] || 0) + c.cnt;
+      });
+      var groups = Object.values(byGroup);
+      var est = Math.min.apply(null, groups);
+      if (groups.length > 1) {
+        est = Math.max(2, Math.round(est * Math.pow(0.45, groups.length - 1)));
+      }
+      return Math.min(baseTotal, est);
+    }
+
+    function updateFilterPreview() {
+      var checked = getCheckedItems();
+      var est = estimateCount(checked);
+      if (totalEl) totalEl.textContent = est;
+      fltBarEl.querySelectorAll(".msx-flt-item").forEach(function (item) {
+        var n = item.querySelectorAll('input[type="checkbox"]:checked').length;
+        var pill = item.querySelector(".msx-flt-pill");
+        if (pill) pill.classList.toggle("has-val", n > 0);
+      });
+    }
+
+    function applyFilter(closeMobile) {
+      var checked = getCheckedItems();
+      var tiles = Array.from(gridEl.querySelectorAll(".msx-tile"));
+      var shown = 0;
+
+      if (!checked.length) {
+        tiles.forEach(function (t) { t.style.display = ""; });
+        shown = baseTotal;
+      } else {
+        var matched = [];
+        tiles.forEach(function (t) {
+          var txt = t.textContent.toLowerCase();
+          var hit = checked.some(function (c) { return txt.indexOf(c.val.toLowerCase()) !== -1; });
+          if (hit) matched.push(t);
+        });
+        if (matched.length === 0) {
+          matched = tiles.slice(0, Math.min(4, tiles.length));
+        }
+        tiles.forEach(function (t) {
+          t.style.display = matched.indexOf(t) !== -1 ? "" : "none";
+        });
+        shown = matched.length;
+      }
+
+      if (catCountSpan) catCountSpan.textContent = pluralAnket(shown);
+      if (totalEl) totalEl.textContent = checked.length ? shown : baseTotal;
+
+      // Render active chips above grid
+      chipsBarEl.innerHTML = "";
+      if (checked.length) {
+        checked.forEach(function (c) {
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "msx-active-chip";
+          chip.innerHTML = '<span>' + c.group + ': ' + c.val + '</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-close"></use></svg>';
+          chip.addEventListener("click", function () {
+            c.cb.checked = false;
+            updateFilterPreview();
+            applyFilter(false);
+          });
+          chipsBarEl.appendChild(chip);
+        });
+        var clr = document.createElement("button");
+        clr.type = "button";
+        clr.className = "msx-active-reset";
+        clr.textContent = "Сбросить";
+        clr.addEventListener("click", resetAllFilters);
+        chipsBarEl.appendChild(clr);
+      }
+
+      if (closeMobile) {
+        fltBarEl.classList.remove("is-mobile-open");
+        fltBarEl.querySelectorAll(".msx-flt-item.is-open").forEach(function (el) { el.classList.remove("is-open"); });
+      }
+    }
+
+    function resetAllFilters() {
+      fltBarEl.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
+      updateFilterPreview();
+      applyFilter(false);
+      showToast("Фильтры сброшены");
+    }
+
+    fltBarEl.addEventListener("change", function (e) {
+      if (e.target && e.target.type === "checkbox") {
+        updateFilterPreview();
+        if (window.innerWidth > 959) applyFilter(false);
+      }
+    });
+    if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
+    if (applyBtn) applyBtn.addEventListener("click", function () { applyFilter(true); });
+  }
 });
