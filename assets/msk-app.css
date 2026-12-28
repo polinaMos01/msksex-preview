@@ -3283,14 +3283,23 @@ img { max-width: 100%; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   width: 100%;
+  max-width: 440px;
 }
 
 .msx-metro-actions .msx-btn-solid {
   height: 44px;
-  padding: 0 28px;
-  min-width: 240px;
+  padding: 0 22px;
+  flex: 1;
+  min-width: 0;
+}
+
+.msx-metro-actions .msx-btn-outline {
+  height: 44px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .msx-metro-chips {
@@ -3437,11 +3446,13 @@ img { max-width: 100%; }
 @media (max-width: 768px) {
   .msx-map-head__title { font-size: 22px; }
   .msx-map-switch { width: 100%; }
-  .msx-map-switch a { flex: 1; justify-content: center; padding: 0 10px; font-size: 13px; }
+  .msx-map-switch a { flex: 1; justify-content: center; padding: 0 8px; font-size: 12.5px; gap: 5px; }
   .msx-metro-viewport { height: 460px; }
   .msx-metro-zoom { right: 10px; }
   .msx-metro-zoom button { width: 36px; height: 36px; }
-  .msx-metro-actions .msx-btn-solid { width: 100%; }
+  .msx-metro-actions__row { max-width: 100%; gap: 8px; }
+  .msx-metro-actions .msx-btn-solid { padding: 0 14px; font-size: 13.5px; }
+  .msx-metro-actions .msx-btn-outline { padding: 0 13px; font-size: 13.5px; }
   .msx-dist-box { padding: 12px 8px; }
   .msx-dist-pill { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
 }
