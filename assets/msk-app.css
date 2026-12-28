@@ -4482,39 +4482,34 @@ img { max-width: 100%; }
   box-shadow: none !important;
 }
 
-/* ===== Awwwards-Grade Interactive Hover: Cursor Spotlight + Soft Magnetic Pull ===== */
+/* ===== Smooth Luxury Silk-Flow Button Hover (Zero Jitter) ===== */
 .msx-btn-solid,
 .msx-phone-btn {
-  position: relative;
-  overflow: hidden;
-  --mx: 50%;
-  --my: 50%;
-  background-image: radial-gradient(130px circle at var(--mx) var(--my), rgba(255, 178, 218, 0.34), transparent 72%);
-  background-blend-mode: soft-light;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(110, 32, 78, 0.12);
-  transition: background-color 0.24s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  background-color: #6e204e;
+  background-image: linear-gradient(115deg, #6e204e 0%, #8b245e 45%, #df4b8f 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(110, 32, 78, 0.14);
+  transition: background-position 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .msx-btn-solid:hover,
 .msx-phone-btn:hover {
-  background-color: #7d2258;
+  background-position: 100% 50%;
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -4px rgba(110, 32, 78, 0.34);
+  transform: translateY(-1.5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -4px rgba(223, 75, 143, 0.42);
 }
 
 .msx-btn-outline {
-  position: relative;
-  overflow: hidden;
-  --mx: 50%;
-  --my: 50%;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.22s ease, box-shadow 0.24s ease;
 }
 
 .msx-btn-outline:hover {
-  background-color: #fffafd;
-  background-image: radial-gradient(110px circle at var(--mx) var(--my), rgba(223, 75, 143, 0.14), transparent 72%);
+  background-color: var(--msx-rose-soft);
   border-color: var(--msx-brand);
   color: var(--msx-brand);
+  transform: translateY(-1px);
   box-shadow: 0 6px 16px -4px rgba(110, 32, 78, 0.12);
 }
 

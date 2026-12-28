@@ -478,23 +478,4 @@ document.addEventListener("DOMContentLoaded", function () {
       io.observe(el);
     });
   }
-
-  // 15. Awwwards-grade cursor spotlight + subtle magnetic pull on buttons
-  if (!reduceMotion && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".msx-btn-solid, .msx-phone-btn, .msx-btn-outline").forEach(function (btn) {
-      btn.addEventListener("mousemove", function (e) {
-        var r = btn.getBoundingClientRect();
-        var x = e.clientX - r.left;
-        var y = e.clientY - r.top;
-        btn.style.setProperty("--mx", x + "px");
-        btn.style.setProperty("--my", y + "px");
-        var dx = ((x / r.width) - 0.5) * 4;
-        var dy = ((y / r.height) - 0.5) * 3;
-        btn.style.transform = "translate(" + dx.toFixed(1) + "px, " + (dy - 1).toFixed(1) + "px)";
-      });
-      btn.addEventListener("mouseleave", function () {
-        btn.style.transform = "";
-      });
-    });
-  }
 });
