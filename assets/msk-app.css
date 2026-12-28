@@ -4561,9 +4561,11 @@ img { max-width: 100%; }
 }
 
 .msx-map-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center top;
   display: block;
 }
 
