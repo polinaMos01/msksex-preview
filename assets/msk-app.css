@@ -4274,6 +4274,13 @@ img { max-width: 100%; }
 }
 
 /* ===== Profile Inline Video Player & Badges ===== */
+.msx-gallery-main .msx-tile-fav {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  left: auto;
+  z-index: 5;
+}
 .msx-gallery-badges {
   position: absolute;
   left: 12px;
