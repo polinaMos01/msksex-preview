@@ -235,22 +235,28 @@ img { max-width: 100%; }
   display: none;
   width: 36px;
   height: 36px;
-  border-radius: var(--msx-r-pill);
+  border-radius: var(--msx-r-md);
   border: 1px solid var(--msx-line);
   background: #ffffff;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   padding: 0;
   cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.msx-burger:hover {
+  border-color: var(--msx-rose-line);
+  background: var(--msx-rose-soft);
 }
 
 .msx-burger span {
   display: block;
-  width: 16px;
-  height: 2px;
+  width: 15px;
+  height: 1.6px;
   border-radius: 2px;
   background: var(--msx-brand);
 }
@@ -478,7 +484,7 @@ img { max-width: 100%; }
   height: 38px;
   padding: 0 14px;
   border-radius: var(--msx-r-md);
-  border: 1px solid var(--msx-line);
+  border: 1px solid var(--msx-line-strong);
   background: #ffffff;
   color: var(--msx-ink);
   font-size: 14px;
@@ -488,21 +494,40 @@ img { max-width: 100%; }
   justify-content: center;
   gap: 8px;
   cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.msx-sort-btn svg { width: 14px; height: 14px; color: var(--msx-muted); }
+.msx-sort-btn:hover,
+.msx-sort.is-open .msx-sort-btn {
+  border-color: var(--msx-brand);
+  color: var(--msx-brand);
+  background: var(--msx-rose-soft);
+}
+
+.msx-sort-btn svg {
+  width: 14px;
+  height: 14px;
+  color: var(--msx-muted);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.msx-sort.is-open .msx-sort-btn svg {
+  transform: rotate(180deg);
+  color: var(--msx-brand);
+}
 
 .msx-sort-menu {
   display: none;
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  min-width: 205px;
+  min-width: 210px;
   padding: 6px;
   border-radius: var(--msx-r-lg);
   border: 1px solid var(--msx-line);
   background: #ffffff;
-  box-shadow: 0 12px 30px rgba(25, 20, 23, 0.1);
+  box-shadow: 0 14px 34px rgba(25, 20, 23, 0.12);
   list-style: none;
   margin: 0;
   z-index: 40;
@@ -511,19 +536,28 @@ img { max-width: 100%; }
 .msx-sort.is-open .msx-sort-menu { display: block; }
 
 .msx-sort-menu li {
-  height: 36px;
+  height: 38px;
   padding: 0 12px;
   border-radius: var(--msx-r-sm);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   font-size: 14px;
   font-weight: 500;
   color: var(--msx-ink);
   cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .msx-sort-menu li:hover { background: var(--msx-soft); color: var(--msx-brand); }
 .msx-sort-menu li.is-selected { background: var(--msx-rose-soft); color: var(--msx-brand); font-weight: 600; }
+.msx-sort-menu li.is-selected::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--msx-brand);
+}
 
 /* Filters bar */
 .msx-flt-bar {
@@ -606,11 +640,56 @@ img { max-width: 100%; }
   .msx-flt-toggle { display: inline-flex; width: 100%; height: 42px; }
   .msx-sort, .msx-sort-btn { width: 100%; height: 42px; }
   .msx-sort-menu { left: 0; right: 0; min-width: 100%; }
-  .msx-flt-bar { display: none; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--msx-line); border-radius: var(--msx-r-lg); background: #ffffff; }
+  .msx-flt-bar {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--msx-line);
+    border-radius: var(--msx-r-lg);
+    background: #ffffff;
+    overflow: hidden;
+  }
   .msx-flt-bar.is-mobile-open { display: flex; }
-  .msx-flt-item { width: 100%; }
-  .msx-flt-pill { width: 100%; height: 44px; justify-content: space-between; }
-  .msx-flt-drop { position: static; width: 100%; margin-top: 6px; box-shadow: none; background: var(--msx-soft); }
+  .msx-flt-item {
+    width: 100%;
+    border-bottom: 1px solid var(--msx-line);
+  }
+  .msx-flt-item:last-child { border-bottom: none; }
+  .msx-flt-pill {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    justify-content: space-between;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-size: 14.5px;
+  }
+  .msx-flt-pill svg { transition: transform 0.2s ease; }
+  .msx-flt-pill:hover,
+  .msx-flt-item.is-open .msx-flt-pill {
+    background: var(--msx-rose-soft);
+    color: var(--msx-brand);
+  }
+  .msx-flt-pill:hover svg,
+  .msx-flt-item.is-open .msx-flt-pill svg {
+    color: var(--msx-brand);
+  }
+  .msx-flt-item.is-open .msx-flt-pill svg {
+    transform: rotate(180deg);
+  }
+  .msx-flt-drop {
+    position: static;
+    width: 100%;
+    margin: 0;
+    padding: 8px 14px 12px;
+    border: none;
+    border-top: 1px solid var(--msx-line);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--msx-soft);
+  }
 }
 
 /* ---------- Airy Borderless Catalog Grid & Cards (Unique DOM <article> + <dl>) ---------- */
