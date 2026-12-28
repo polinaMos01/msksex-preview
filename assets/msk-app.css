@@ -4496,41 +4496,63 @@ img { max-width: 100%; }
   box-shadow: none !important;
 }
 
-/* ===== Smooth Luxury Silk-Flow Button Hover (Zero Jitter) ===== */
+/* ===== Signature Luxury Satin-Sweep + Rose Halo Button Hover (Zero Hop) ===== */
 .msx-btn-solid,
 .msx-phone-btn {
+  position: relative;
+  overflow: hidden;
   background-color: #6e204e;
-  background-image: linear-gradient(115deg, #6e204e 0%, #8b245e 45%, #df4b8f 100%);
-  background-size: 200% 100%;
+  background-image: linear-gradient(120deg, #6e204e 0%, #922663 45%, #e24c92 100%);
+  background-size: 220% 100%;
   background-position: 0% 50%;
+  letter-spacing: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(110, 32, 78, 0.14);
-  transition: background-position 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-position 0.45s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.3s ease, box-shadow 0.32s ease;
+}
+
+.msx-btn-solid::after,
+.msx-phone-btn::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 48%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: skewX(-24deg);
+  pointer-events: none;
+  transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .msx-btn-solid:hover,
 .msx-phone-btn:hover {
   background-position: 100% 50%;
   color: #ffffff;
-  transform: translateY(-1.5px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -4px rgba(223, 75, 143, 0.42);
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 0 0 3px rgba(223, 75, 143, 0.22), 0 10px 24px -6px rgba(223, 75, 143, 0.45);
+}
+
+.msx-btn-solid:hover::after,
+.msx-phone-btn:hover::after {
+  left: 135%;
 }
 
 .msx-btn-outline {
-  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.22s ease, box-shadow 0.24s ease;
+  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, box-shadow 0.26s ease, letter-spacing 0.26s ease;
 }
 
 .msx-btn-outline:hover {
   background-color: var(--msx-rose-soft);
   border-color: var(--msx-brand);
   color: var(--msx-brand);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -4px rgba(110, 32, 78, 0.12);
+  letter-spacing: 0.015em;
+  box-shadow: 0 0 0 3px rgba(110, 32, 78, 0.08);
 }
 
 .msx-btn-outline:hover svg,
 .lk-top-status__link:hover svg {
-  transform: translateX(2.5px);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(3px);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Ultra-soft breathing pulse of the circular map avatar itself */
