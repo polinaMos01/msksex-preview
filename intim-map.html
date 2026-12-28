@@ -63,12 +63,16 @@
 
     <main>
       
-<div class="msx-cat-head" style="margin-top:8px;">
+<div class="msx-map-head">
   <div>
-    <h1 class="msx-page-h1">Интим-карта Москвы</h1>
-    <p style="margin:4px 0 0;font-size:14px;color:var(--msx-muted);">Нажмите на аватарку рядом с нужной станцией метро, чтобы открыть анкету</p>
+    <h1 class="msx-map-head__title">Интим-карта Москвы</h1>
+    <p class="msx-map-head__sub">Нажмите на аватарку рядом с нужной станцией метро, чтобы открыть анкету · <b>756 анкет</b></p>
   </div>
-  <div class="msx-cat-count" style="margin-left:auto;"><span class="msx-live-dot"></span><span>756 анкет на карте</span></div>
+  <nav class="msx-map-switch" aria-label="Выбор карты">
+    <a href="intim-map.html" class="is-active"><span>Карта Москвы</span></a>
+    <a href="metro-search.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=14#msx-metro"></use></svg><span>Схема метро</span></a>
+    <a href="district.html"><span>Карта округов</span></a>
+  </nav>
 </div>
 <div id="msxCityMap" class="msx-map-box"></div>
 <script>
