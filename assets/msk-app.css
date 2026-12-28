@@ -4500,50 +4500,39 @@ img { max-width: 100%; }
   box-shadow: 0 8px 20px rgba(110, 32, 78, 0.22);
 }
 
-/* Soft pulsing radar ring on map avatar pins */
-@keyframes msxPinPulse {
-  0% {
+/* Ultra-soft breathing pulse of the circular map avatar itself */
+@keyframes msxAvatarBreathe {
+  0%, 100% {
     transform: scale(1);
-    opacity: 0.6;
+    box-shadow: 0 6px 16px rgba(110, 32, 78, 0.26), 0 0 0 0 rgba(223, 75, 143, 0.22);
   }
-  70% {
-    transform: scale(1.48);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.48);
-    opacity: 0;
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 8px 22px rgba(110, 32, 78, 0.34), 0 0 0 6px rgba(223, 75, 143, 0);
   }
 }
 
 .msx-map-avatar {
   position: relative;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 3px solid #df4b8f;
   background: #ffffff;
-  box-shadow: 0 8px 20px rgba(110, 32, 78, 0.38);
-  transition: transform 0.2s ease;
-}
-
-.msx-map-avatar::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid #df4b8f;
-  animation: msxPinPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  pointer-events: none;
+  overflow: hidden;
+  animation: msxAvatarBreathe 3.2s ease-in-out infinite;
+  transition: border-color 0.2s ease;
 }
 
 .msx-map-avatar:hover {
-  transform: scale(1.08);
+  animation-play-state: paused;
+  transform: scale(1.06);
+  border-color: var(--msx-brand);
 }
 
 .msx-map-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
   display: block;
 }
 
