@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=46">
+  <link rel="stylesheet" href="assets/msk-app.css?v=47">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -65,8 +65,11 @@
       
 <div class="msx-map-head">
   <div>
-    <h1 class="msx-map-head__title">Интим-карта Москвы</h1>
-    <p class="msx-map-head__sub">Нажмите на аватарку рядом с нужной станцией метро, чтобы открыть анкету · <b>756 анкет</b></p>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+      <h1 class="msx-map-head__title" style="margin:0;">Интим-карта Москвы</h1>
+      <div class="msx-cat-count"><span class="msx-live-dot"></span><span>756 анкет</span></div>
+    </div>
+    <p class="msx-map-head__sub">Нажмите на аватарку рядом с нужной станцией метро, чтобы открыть анкету</p>
   </div>
   <nav class="msx-map-switch" aria-label="Выбор карты">
     <a href="intim-map.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=15#msx-map-pin"></use></svg><span>Карта</span></a>

@@ -4621,6 +4621,20 @@ img { max-width: 100%; }
   display: block;
 }
 
+/* Soft live pulse on green online/count dot */
+@keyframes msxLivePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.36);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(22, 163, 74, 0);
+  }
+}
+
+.msx-live-dot {
+  animation: msxLivePulse 2.4s ease-in-out infinite;
+}
+
 /* Smooth staggered scroll-reveal */
 .msx-reveal {
   opacity: 0;
