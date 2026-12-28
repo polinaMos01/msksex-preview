@@ -1255,21 +1255,23 @@ img { max-width: 100%; }
 
 .msx-tariff-bg-ic {
   position: absolute;
-  left: -14px;
-  bottom: -18px;
-  width: 96px;
-  height: 96px;
+  left: -18px;
+  top: -16px;
+  width: 138px;
+  height: 138px;
   color: var(--msx-rose);
-  opacity: 0.11;
+  opacity: 0.14;
   pointer-events: none;
   z-index: 0;
 }
 
 .msx-tariff-box--night .msx-tariff-bg-ic {
-  color: #f9a8d4;
-  opacity: 0.13;
-  left: -10px;
-  bottom: -14px;
+  color: #ffffff;
+  opacity: 0.14;
+  left: -8px;
+  top: -10px;
+  width: 130px;
+  height: 130px;
 }
 
 .msx-prof-specs {
