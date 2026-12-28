@@ -73,7 +73,12 @@ document.addEventListener("DOMContentLoaded", function () {
   var fltBar = document.querySelector("[data-msx-flt-bar]");
   if (fltToggle && fltBar) {
     fltToggle.addEventListener("click", function () {
-      fltBar.classList.toggle("is-mobile-open");
+      var isOpen = fltBar.classList.toggle("is-mobile-open");
+      var foot = fltBar.querySelector("[data-msx-flt-footer]");
+      if (foot) {
+        var hasChecked = fltBar.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+        foot.classList.toggle("is-floating", isOpen && hasChecked);
+      }
     });
   }
 
@@ -328,6 +333,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var gridEl = document.querySelector(".msx-catalog .msx-grid");
   if (fltBarEl && chipsBarEl && gridEl) {
     var totalEl = fltBarEl.querySelector("[data-msx-flt-total]");
+    var footerEl = fltBarEl.querySelector("[data-msx-flt-footer]");
     var resetBtn = fltBarEl.querySelector("[data-msx-flt-reset]");
     var applyBtn = fltBarEl.querySelector("[data-msx-flt-apply]");
     var catCountSpan = document.querySelector(".msx-cat-count span:last-child");
@@ -374,6 +380,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var checked = getCheckedItems();
       var est = estimateCount(checked);
       if (totalEl) totalEl.textContent = est;
+      if (footerEl) footerEl.classList.toggle("is-floating", checked.length > 0 && fltBarEl.classList.contains("is-mobile-open"));
       fltBarEl.querySelectorAll(".msx-flt-item").forEach(function (item) {
         var n = item.querySelectorAll('input[type="checkbox"]:checked').length;
         var pill = item.querySelector(".msx-flt-pill");
@@ -434,6 +441,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (closeMobile) {
         fltBarEl.classList.remove("is-mobile-open");
         fltBarEl.querySelectorAll(".msx-flt-item.is-open").forEach(function (el) { el.classList.remove("is-open"); });
+        if (footerEl) footerEl.classList.remove("is-floating");
       }
     }
 

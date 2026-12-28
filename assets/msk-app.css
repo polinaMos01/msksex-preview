@@ -3486,22 +3486,45 @@ img { max-width: 100%; }
 }
 @media (max-width: 959px) {
   .msx-flt-footer {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    z-index: 75;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 10px;
-    padding: 12px 14px;
-    border-top: 1px solid var(--msx-line);
-    background: #ffffff;
-    position: sticky;
-    bottom: 0;
-    z-index: 4;
+    padding: 10px 12px;
+    border-radius: var(--msx-r-lg);
+    border: 1px solid var(--msx-line-strong);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(24, 15, 22, 0.18);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .msx-flt-footer .msx-btn-outline,
+  .msx-flt-footer.is-floating {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
   .msx-flt-footer .msx-btn-solid {
+    order: 1;
     height: 42px;
     width: 100%;
     padding: 0 12px;
-    font-size: 13.5px;
+    font-size: 14px;
+  }
+  .msx-flt-footer .msx-btn-outline {
+    order: 2;
+    height: 42px;
+    width: 100%;
+    padding: 0 12px;
+    font-size: 14px;
+    background: #ffffff;
   }
 }
 
