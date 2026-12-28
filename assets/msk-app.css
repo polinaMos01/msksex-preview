@@ -1977,9 +1977,11 @@ img { max-width: 100%; }
 
 /* Mobile LK breakpoints */
 @media (max-width: 959px) {
-  .lk-shell { grid-template-columns: 1fr; gap: 14px; margin-top: 6px; }
+  .lk-shell { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 6px; }
   .lk-sidebar {
     position: static;
+    min-width: 0;
+    max-width: 100%;
     padding: 0;
     background: transparent;
     border: none;
@@ -1990,6 +1992,7 @@ img { max-width: 100%; }
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
