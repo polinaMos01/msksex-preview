@@ -453,4 +453,29 @@ document.addEventListener("DOMContentLoaded", function () {
     if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
     if (applyBtn) applyBtn.addEventListener("click", function () { applyFilter(true); });
   }
+
+  // 14. Smooth staggered scroll-reveal across catalog, profile & LK cards
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealTargets = document.querySelectorAll(
+      ".msx-tile, .msx-pref-card, .msx-rev-card, .msx-prof-desc, .lk-kpi-card, .lk-profile-card, .lk-tariff-card, .lk-pay-card"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      var batchIdx = 0;
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          el.style.setProperty("--msx-delay", Math.min(batchIdx * 45, 220) + "ms");
+          el.classList.add("is-in");
+          io.unobserve(el);
+          batchIdx++;
+        }
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+    revealTargets.forEach(function (el) {
+      el.classList.add("msx-reveal");
+      io.observe(el);
+    });
+  }
 });

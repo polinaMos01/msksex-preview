@@ -4467,3 +4467,109 @@ img { max-width: 100%; }
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* ===== Luxurious Micro-Motion: Shimmer Hover, Map Pin Pulse & Scroll Reveal ===== */
+.msx-btn-solid,
+.msx-phone-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.msx-btn-solid::after,
+.msx-phone-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msx-btn-solid:hover::after,
+.msx-phone-btn:hover::after {
+  left: 145%;
+}
+
+.msx-btn-solid:hover,
+.msx-phone-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(110, 32, 78, 0.22);
+}
+
+/* Soft pulsing radar ring on map avatar pins */
+@keyframes msxPinPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.msx-map-avatar {
+  position: relative;
+  border-radius: 50%;
+  border: 3px solid #df4b8f;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(110, 32, 78, 0.38);
+  transition: transform 0.2s ease;
+}
+
+.msx-map-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #df4b8f;
+  animation: msxPinPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.msx-map-avatar:hover {
+  transform: scale(1.08);
+}
+
+.msx-map-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Smooth staggered scroll-reveal */
+.msx-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--msx-delay, 0ms);
+}
+
+.msx-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle hover lift on tariff & preference cards */
+.msx-tariff-box,
+.msx-pref-card,
+.msx-rev-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+}
+
+.msx-tariff-box:hover,
+.msx-pref-card:hover,
+.msx-rev-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(34, 15, 28, 0.07);
+}

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=33">
+  <link rel="stylesheet" href="assets/msk-app.css?v=34">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function() {
   pins.forEach(function(item) {
     var icon = L.divIcon({
       className: "",
-      html: '<div style="width:46px;height:46px;border-radius:50%;border:2.5px solid #df4b8f;background:#fff;box-shadow:0 8px 18px rgba(110,32,78,0.34);overflow:hidden;"><img src="' + item.img + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt=""></div>',
+      html: '<div class="msx-map-avatar" style="width:46px;height:46px;border-width:2.5px;"><img src="' + item.img + '" alt=""></div>',
       iconSize: [46, 46], iconAnchor: [23, 23], popupAnchor: [0, -30]
     });
     var popup = '<div style="display:flex;gap:12px;align-items:center;min-width:220px;font-family:Onest,sans-serif;">' +
@@ -224,6 +224,6 @@ document.addEventListener("DOMContentLoaded", function() {
       <span>Избранное</span>
     </a>
   </nav>
-  <script src="assets/msk-app.js?v=10" defer></script>
+  <script src="assets/msk-app.js?v=11" defer></script>
 </body>
 </html>
