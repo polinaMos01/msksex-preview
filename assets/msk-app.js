@@ -1,5 +1,33 @@
 /* MSKSEX — Clean Vanilla JS (Zero SPBRelax jQuery/DLE dependencies) */
 document.addEventListener("DOMContentLoaded", function () {
+  // Helper: subtle native-feel toast notification
+  var toastEl = null;
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "msx-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-visible");
+    }, 2200);
+  }
+  window.msxToast = showToast;
+
+  // Sticky topbar subtle scroll depth
+  var topbar = document.querySelector(".msx-topbar");
+  if (topbar) {
+    window.addEventListener("scroll", function () {
+      topbar.classList.toggle("is-scrolled", window.scrollY > 12);
+    }, { passive: true });
+  }
+
   // 1. Mobile drawer toggle + LK mobile section dropdown toggle
   var burger = document.querySelector("[data-msx-burger]");
   var drawer = document.querySelector("[data-msx-drawer]");
@@ -90,13 +118,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // 5. Favorite hearts toggle
+  // 5. Favorite hearts toggle with toast feedback
   document.querySelectorAll("[data-msx-fav]").forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      btn.classList.toggle("is-saved");
+      var saved = btn.classList.toggle("is-saved");
+      showToast(saved ? "Добавлено в избранное" : "Удалено из избранного");
     });
+  });
+
+  // Escape key closes modals, dropdowns & mobile menus (a11y)
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".msx-modal.is-open").forEach(function (m) {
+        if (m.getAttribute("data-msx-modal") !== "age") m.classList.remove("is-open");
+      });
+      document.querySelectorAll(".msx-sort.is-open, .msx-flt-item.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+      });
+    }
   });
 
   // 6. Modals (Auth, Reg, Review, Complaint)
@@ -131,13 +172,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 8. Profile gallery thumbnails switcher
+  // 8. Profile gallery thumbnails switcher with soft crossfade
   var mainImg = document.querySelector("[data-msx-main-photo]");
   document.querySelectorAll("[data-msx-thumb]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (btn.classList.contains("is-active")) return;
       document.querySelectorAll("[data-msx-thumb]").forEach(function (b) { b.classList.remove("is-active"); });
       btn.classList.add("is-active");
-      if (mainImg) mainImg.src = btn.getAttribute("data-msx-thumb");
+      if (mainImg) {
+        mainImg.classList.add("is-swapping");
+        var nextSrc = btn.getAttribute("data-msx-thumb");
+        setTimeout(function () {
+          mainImg.src = nextSrc;
+          mainImg.classList.remove("is-swapping");
+        }, 120);
+      }
     });
   });
 
