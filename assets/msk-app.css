@@ -3105,15 +3105,20 @@ img { max-width: 100%; }
 }
 
 .msx-map-switch a.is-active {
-  background: #ffffff;
-  color: var(--msx-brand);
-  box-shadow: 0 2px 8px rgba(34, 15, 28, 0.08);
+  background: var(--msx-brand);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(110, 32, 78, 0.24);
+}
+
+.msx-map-switch a.is-active:hover {
+  color: #ffffff;
 }
 
 .msx-map-switch svg {
   width: 15px;
   height: 15px;
   display: block;
+  flex-shrink: 0;
 }
 
 .msx-metro-box {
