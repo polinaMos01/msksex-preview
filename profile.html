@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=29">
+  <link rel="stylesheet" href="assets/msk-app.css?v=30">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -221,7 +221,7 @@
     var pin = L.divIcon({
       className: "",
       html: '<div style="width:52px;height:52px;border-radius:50%;border:3px solid #df4b8f;background:#fff;box-shadow:0 8px 20px rgba(110,32,78,0.38);overflow:hidden;"><img src="https://test.spbrelax.in/uploads/posts_main/14033.jpg?s1798206759" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Кира"></div>',
-      iconSize: [52, 52], iconAnchor: [26, 26]
+      iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -34]
     });
     L.marker([55.7652, 37.6039], { icon: pin }).addTo(map).bindPopup("<b>Кира</b><br>м. Тверская · 5 мин пешком").openPopup();
   });
