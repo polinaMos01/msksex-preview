@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=24">
+  <link rel="stylesheet" href="assets/msk-app.css?v=25">
 </head>
 <body>
   <div class="msx-shell">
@@ -27,7 +27,7 @@
           </ul>
         </nav>
         <div class="msx-auth-group">
-          <a href="lk-balance.html" class="msx-btn-ghost"><span>14 500 ₽</span></a>
+          <a href="lk-balance.html" class="msx-btn-ghost lk-head-bal" title="Пополнить баланс"><span>14 500 ₽</span><span class="lk-head-bal__plus" aria-hidden="true"><svg><use href="assets/msk-icons.svg?v=12#msx-plus"></use></svg></span></a>
           <a href="lk-profiles.html" class="msx-btn-solid"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-user"></use></svg><span>Кабинет</span></a>
         </div>
         <button type="button" class="msx-burger" data-msx-burger aria-label="Меню">
@@ -52,19 +52,12 @@
     <main>
       <div class="lk-shell">
         <aside class="lk-sidebar">
-          <a href="lk-balance.html" class="lk-balance-pill">
-            <div>
-              <div class="lk-balance-pill__label">Баланс кабинета</div>
-              <div class="lk-balance-pill__sum">14 500 ₽</div>
-            </div>
-            <span class="lk-balance-pill__plus" aria-label="Пополнить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-plus"></use></svg></span>
-          </a>
           <button type="button" class="lk-mob-toggle" data-lk-mob-toggle>
             <span class="lk-mob-toggle__left"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-user"></use></svg><span>Мои анкеты (4)</span></span>
             <svg class="lk-mob-toggle__arrow" aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chevron"></use></svg>
           </button>
           <ul class="lk-nav">
-            <li><a href="lk-profiles.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">3</span></a></li>
+            <li><a href="lk-profiles.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-user"></use></svg><span>Мои анкеты</span><span class="lk-nav-badge">4</span></a></li>
             <li><a href="lk-add.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-plus"></use></svg><span>Добавить</span></a></li>
             <li><a href="lk-balance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-wallet"></use></svg><span>Тарифы</span></a></li>
             <li><a href="lk-finance.html"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=12#msx-chart"></use></svg><span>Статистика</span></a></li>
