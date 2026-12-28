@@ -1272,6 +1272,16 @@ img { max-width: 100%; }
   bottom: -14px;
 }
 
+.msx-prof-specs {
+  gap: 11px;
+  margin: 4px 0;
+}
+.msx-prof-specs .msx-spec-row {
+  font-size: 14.5px;
+  line-height: 1.45;
+  padding: 2px 0;
+}
+
 .msx-tariff-box--night {
   background: #1a1017;
   border-color: #2f1d29;
