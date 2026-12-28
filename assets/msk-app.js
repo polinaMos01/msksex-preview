@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.addEventListener("click", function () {
         sortWrap.querySelectorAll(".msx-sort-menu li").forEach(function (x) { x.classList.remove("is-selected"); });
         li.classList.add("is-selected");
-        if (sortLbl) sortLbl.textContent = li.textContent;
+        if (sortLbl) sortLbl.innerHTML = li.innerHTML;
         sortWrap.classList.remove("is-open");
       });
     });

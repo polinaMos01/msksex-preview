@@ -273,6 +273,15 @@ img { max-width: 100%; }
   background: rgba(255, 255, 255, 0.28);
 }
 
+.msx-btn-ic-circle--light {
+  background: var(--msx-rose-soft);
+  color: var(--msx-brand);
+}
+
+.msx-btn-outline:hover .msx-btn-ic-circle--light {
+  background: rgba(110, 32, 78, 0.14);
+}
+
 .msx-btn-outline {
   height: 38px;
   padding: 0 16px;
@@ -2232,11 +2241,135 @@ img { max-width: 100%; }
 }
 .lk-sum-chip.is-active, .lk-sum-chip:hover { border-color: var(--msx-brand); background: var(--msx-rose-soft); color: var(--msx-brand); }
 
+.lk-dd-val,
+.lk-dd .msx-sort-menu li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lk-dd .msx-sort-menu li {
+  display: flex;
+  width: 100%;
+}
+
+.lk-pay-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--msx-brand);
+  flex-shrink: 0;
+  display: block;
+}
+
 .lk-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .lk-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 480px; }
 .lk-table th { text-align: left; font-weight: 600; color: var(--msx-muted); padding: 10px 12px; border-bottom: 1px solid var(--msx-line); font-size: 12.5px; }
-.lk-table td { padding: 12px; border-bottom: 1px solid var(--msx-line); color: var(--msx-ink); }
+.lk-table td { padding: 12px; border-bottom: 1px solid var(--msx-line); color: var(--msx-ink); vertical-align: middle; }
 .lk-table tr:last-child td { border-bottom: none; }
+
+.lk-tariff-name { font-weight: 700; color: var(--msx-ink); }
+.lk-tariff-price { font-weight: 700; color: var(--msx-brand); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lk-tariff-desc { color: var(--msx-ink-2); }
+
+.lk-fin-date { color: var(--msx-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lk-fin-op { font-weight: 600; color: var(--msx-ink); }
+.lk-fin-src { color: var(--msx-ink-2); }
+.lk-fin-sum { font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--msx-ink); }
+.lk-fin-sum.is-in { color: #16a34a; }
+.lk-table--finance th:last-child { text-align: right; }
+
+@media (max-width: 768px) {
+  .lk-table--tariffs,
+  .lk-table--finance {
+    min-width: 0;
+    display: block;
+  }
+  .lk-table--tariffs thead,
+  .lk-table--finance thead {
+    display: none;
+  }
+  .lk-table--tariffs tbody,
+  .lk-table--finance tbody {
+    display: flex;
+    flex-direction: column;
+  }
+  .lk-table--tariffs tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--msx-line);
+    align-items: baseline;
+  }
+  .lk-table--tariffs tr:first-child { padding-top: 2px; }
+  .lk-table--tariffs tr:last-child { border-bottom: none; padding-bottom: 2px; }
+  .lk-table--tariffs td {
+    padding: 0;
+    border: none;
+  }
+  .lk-table--tariffs .lk-tariff-name {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14.5px;
+  }
+  .lk-table--tariffs .lk-tariff-price {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+    text-align: right;
+  }
+  .lk-table--tariffs .lk-tariff-desc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--msx-muted);
+  }
+
+  .lk-table--finance tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 5px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--msx-line);
+    align-items: baseline;
+  }
+  .lk-table--finance tr:first-child { padding-top: 2px; }
+  .lk-table--finance tr:last-child { border-bottom: none; padding-bottom: 2px; }
+  .lk-table--finance td {
+    padding: 0;
+    border: none;
+  }
+  .lk-table--finance .lk-fin-op {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .lk-table--finance .lk-fin-sum {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14.5px;
+    text-align: right;
+  }
+  .lk-table--finance .lk-fin-src {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 12.5px;
+    color: var(--msx-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lk-table--finance .lk-fin-date {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+    color: var(--msx-muted);
+    text-align: right;
+  }
+}
 
 /* Mobile LK breakpoints */
 .lk-mob-toggle {
