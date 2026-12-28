@@ -1239,10 +1239,37 @@ img { max-width: 100%; }
 }
 
 .msx-tariff-box {
+  position: relative;
+  overflow: hidden;
   padding: 15px 16px;
   border-radius: var(--msx-r-lg);
   border: 1px solid var(--msx-line);
   background: #ffffff;
+}
+
+.msx-tariff-box__head,
+.msx-tariff-box__row {
+  position: relative;
+  z-index: 1;
+}
+
+.msx-tariff-bg-ic {
+  position: absolute;
+  left: -14px;
+  bottom: -18px;
+  width: 96px;
+  height: 96px;
+  color: var(--msx-rose);
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.msx-tariff-box--night .msx-tariff-bg-ic {
+  color: #f9a8d4;
+  opacity: 0.13;
+  left: -10px;
+  bottom: -14px;
 }
 
 .msx-tariff-box--night {
