@@ -1260,14 +1260,14 @@ img { max-width: 100%; }
   width: 138px;
   height: 138px;
   color: var(--msx-rose);
-  opacity: 0.14;
+  opacity: 0.075;
   pointer-events: none;
   z-index: 0;
 }
 
 .msx-tariff-box--night .msx-tariff-bg-ic {
   color: #ffffff;
-  opacity: 0.14;
+  opacity: 0.08;
   left: -8px;
   top: -10px;
   width: 130px;
@@ -1296,11 +1296,25 @@ img { max-width: 100%; }
   font-weight: 700;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--msx-line);
+  border-bottom: none;
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 12px;
   align-items: center;
+}
+
+.msx-tariff-box__head::after {
+  content: "";
+  position: absolute;
+  left: 112px;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--msx-line);
+}
+
+.msx-tariff-box--night .msx-tariff-box__head::after {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .msx-tariff-box--night .msx-tariff-box__head {
