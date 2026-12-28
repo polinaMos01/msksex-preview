@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Схема метро Москвы — MSKSEX</title>
+  <link rel="icon" type="image/svg+xml" href="templates/MSKSEX/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/msk-app.css?v=22">
+  
+</head>
+<body class="has-msx-tabbar">
+  <div class="msx-shell">
+    <header class="msx-topbar">
+      <div class="msx-topbar-in">
+        <a href="index.html" class="msx-brand-link">
+          <img src="templates/MSKSEX/img/logo-msksex.svg?v=2" alt="MSKSEX — Отдых в Москве">
+        </a>
+        <nav class="msx-nav" aria-label="Основная навигация">
+          <ul class="msx-nav-list">
+            <li><a href="index.html?tab=new">Новые</a></li>
+            <li><a href="index.html?tab=video">С видео</a></li>
+            <li><a href="index.html?tab=verified">Проверенные</a></li>
+            <li><a href="reviews.html">Отзывы</a></li>
+            <li><a href="metro-search.html" class="is-active">Метро</a></li>
+            <li><a href="intim-map.html">Карта</a></li>
+          </ul>
+          <div class="msx-nav-tools">
+            <a href="favorites.html" class="msx-circle-btn" aria-label="Избранное"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg></a>
+            <button type="button" class="msx-circle-btn" data-msx-search-btn aria-label="Поиск"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-search"></use></svg></button>
+          </div>
+        </nav>
+        <div class="msx-auth-group">
+          <button type="button" class="msx-btn-ghost" data-msx-open="auth"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-login"></use></svg><span>Войти</span></button>
+          <button type="button" class="msx-btn-solid" data-msx-open="reg"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-user"></use></svg><span>Регистрация</span></button>
+        </div>
+        <button type="button" class="msx-burger" data-msx-burger aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <form class="msx-searchbar" data-msx-search-bar action="index.html" method="get">
+        <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-search"></use></svg>
+        <input type="search" name="q" placeholder="Введите имя, станцию метро или телефон">
+      </form>
+      <div class="msx-drawer" data-msx-drawer>
+        <ul>
+          <li><a href="index.html">Все анкеты</a></li>
+          <li><a href="index.html?tab=new">Новые</a></li>
+          <li><a href="index.html?tab=video">С видео</a></li>
+          <li><a href="index.html?tab=verified">Проверенные</a></li>
+          <li><a href="reviews.html">Отзывы</a></li>
+          <li><a href="metro-search.html">Схема метро</a></li>
+          <li><a href="district.html">Карта округов</a></li>
+          <li><a href="intim-map.html">Интим-карта Москвы</a></li>
+          <li><a href="favorites.html">Избранное</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="lk-profiles.html">Личный кабинет</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+
+<div class="msx-map-head">
+  <div>
+    <h1 class="msx-map-head__title">Схема метро Москвы</h1>
+    <p class="msx-map-head__sub">Отметьте нужные станции на схеме и нажмите «Показать»</p>
+  </div>
+  <nav class="msx-map-switch" aria-label="Выбор карты">
+    <a href="metro-search.html" class="is-active"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg><span>Схема метро</span></a>
+    <a href="district.html"><span>Карта округов</span></a>
+  </nav>
+</div>
+
+<section class="msx-metro-box" aria-label="Интерактивная схема метро Москвы">
+  <div class="msx-metro-zoom">
+    <button type="button" id="msxZoomIn" aria-label="Приблизить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-plus"></use></svg></button>
+    <button type="button" id="msxZoomOut" aria-label="Отдалить"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-minus"></use></svg></button>
+  </div>
+  <div class="msx-metro-viewport" id="msxMetroViewport">
+    <div class="msx-metro-stage" id="msxMetroStage">
+      <div class="msx-metro-canvas" id="msxMetroCanvas">
+        <img src="assets/maps/moscow-metro-bg.svg" alt="Схема метро Москвы" class="msx-metro-bg" draggable="false">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="msx-metro-actions">
+  <div class="msx-metro-chips" id="msxMetroChips"></div>
+  <div class="msx-metro-actions__row">
+    <button type="button" class="msx-btn-solid" id="msxMetroShow">Показать анкеты</button>
+    <button type="button" class="msx-btn-outline" id="msxMetroReset" style="display:none;height:44px;">Сбросить всё</button>
+  </div>
+</div>
+
+<div class="msx-metro-results-bar" id="msxMetroResults">
+  <div class="msx-metro-count" id="msxMetroCount">8 анкет рядом с выбранными станциями</div>
+  <label class="msx-metro-nearby">
+    <input type="checkbox" id="msxMetroNearby">
+    <span>Показать с соседних станций</span>
+  </label>
+</div>
+
+<div class="msx-grid" id="msxMetroGrid">
+<article class="msx-tile" data-station="Тверская" data-district="ЦАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/14033.jpg?s1798206759" alt="Кира" loading="lazy">
+        <span class="msx-tile-crown" title="ТОП"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-crown"></use></svg></span>
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>12</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Кира"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Кира</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Тверская</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>22</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>168</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>51</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>3</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">15 000 ₽</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">18 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Анал</span><span class="msx-tag">МЖМ</span><span class="msx-tag">Целуюсь</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Арбатская" data-district="ЦАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/10800.jpg?s1798206759" alt="Милана" loading="lazy">
+        <span class="msx-tile-crown" title="ТОП"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-crown"></use></svg></span>
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>8</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Милана"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Милана</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Арбатская</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>21</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>160</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>45</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>2</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">—</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">15 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Индивидуалка</span><span class="msx-tag">В чулках</span><span class="msx-tag">Эскорт</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Маяковская" data-district="ЦАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/13757.jpg?s1798206759" alt="Нюта" loading="lazy">
+        <span class="msx-tile-crown" title="ТОП"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-crown"></use></svg></span>
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-vid"></use></svg></span>
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>10</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Нюта"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Нюта</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Маяковская</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>26</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>170</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>50</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>2</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">20 000 ₽</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">22 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Анал</span><span class="msx-tag">МЖМ</span><span class="msx-tag">Целуюсь</span><span class="msx-tag">Есть подруга</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Смоленская" data-district="ЦАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/13954.jpg?s1798206759" alt="Инга" loading="lazy">
+        <span class="msx-tile-crown" title="ТОП"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-crown"></use></svg></span>
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-vid"></use></svg></span>
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>17</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Инга"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Инга</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Смоленская</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>28</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>170</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>62</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>4</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">15 000 ₽</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">15 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Индивидуалка</span><span class="msx-tag">Вирт</span><span class="msx-tag">Эскорт</span><span class="msx-tag">С селфи</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Деловой центр" data-district="ЦАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/11600.jpg?s1798206759" alt="Ева" loading="lazy">
+        
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-vid"></use></svg></span>
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>11</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Ева"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Ева</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Деловой центр</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>24</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>172</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>53</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>3</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">18 000 ₽</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">20 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Индивидуалка</span><span class="msx-tag">МБР</span><span class="msx-tag">Эскорт</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Белорусская" data-district="САО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/13197.jpg?s1798206759" alt="Алиса" loading="lazy">
+        
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>9</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Алиса"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Алиса</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Белорусская</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>23</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>165</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>49</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>2</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">12 000 ₽</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">15 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Индивидуалка</span><span class="msx-tag">Целуюсь</span><span class="msx-tag">Массаж</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Павелецкая" data-district="ЮАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/12045.jpg?s1798206759" alt="Полина" loading="lazy">
+        <span class="msx-tile-crown" title="ТОП"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-crown"></use></svg></span>
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>6</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета Полина"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">Полина</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Павелецкая</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>25</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>175</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>55</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>3</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">—</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">20 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Индивидуалка</span><span class="msx-tag">Анал</span><span class="msx-tag">МБР</span><span class="msx-tag">Эскорт</span></div>
+      </div>
+    </article>
+<article class="msx-tile" data-station="Китай-город" data-district="ЮВАО">
+      <figure class="msx-tile-media">
+        <img src="https://test.spbrelax.in/uploads/posts_main/13566.jpg?s1798206759" alt="София" loading="lazy">
+        
+        <span class="msx-tile-verified"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-check"></use></svg>Фото проверено</span>
+        <button type="button" class="msx-tile-fav" data-msx-fav aria-label="В избранное">
+          <svg class="ic-out" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+          <svg class="ic-fill" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart-fill"></use></svg>
+        </button>
+        <div class="msx-tile-counts">
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-vid"></use></svg></span>
+          <span class="msx-tile-pill"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-cam"></use></svg>14</span>
+        </div>
+        <a href="profile.html" class="msx-tile-link" aria-label="Анкета София"></a>
+      </figure>
+      <div class="msx-tile-body">
+        <h3 class="msx-tile-name"><a href="profile.html">София</a></h3>
+        <a href="intim-map.html" class="msx-tile-metro"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>Китай-город</a>
+        <dl class="msx-tile-specs">
+          <div class="msx-spec-row"><dt>Возраст:</dt><dd>22</dd></div>
+          <div class="msx-spec-row"><dt>Рост:</dt><dd>167</dd></div>
+          <div class="msx-spec-row"><dt>Вес:</dt><dd>50</dd></div>
+          <div class="msx-spec-row"><dt>Грудь:</dt><dd>2</dd></div>
+        </dl>
+        <div class="msx-tile-rates">
+          <div class="msx-rate-row"><span class="msx-rate-lbl">час</span><span class="msx-rate-val">14 000 ₽</span></div>
+          <div class="msx-rate-row"><span class="msx-rate-lbl">выезд</span><span class="msx-rate-val">16 000 ₽</span></div>
+        </div>
+        <div class="msx-tile-tags"><span class="msx-tag msx-tag--accent">Индивидуалка</span><span class="msx-tag">Целуюсь</span><span class="msx-tag">В чулках</span></div>
+      </div>
+    </article>
+</div>
+
+</main>
+
+    <footer class="msx-foot">
+      <div class="msx-foot-grid">
+        <a href="index.html" class="msx-brand-link">
+          <img src="templates/MSKSEX/img/logo-msksex.svg?v=2" alt="MSKSEX — Отдых в Москве">
+        </a>
+        <div>
+          <div style="font-size:13.5px;color:var(--msx-ink-2);margin-bottom:6px;">© 2026 MSKSEX — Отдых в Москве</div>
+          <div class="msx-foot-links">
+            <a href="intim-map.html">Карта Москвы</a>
+            <a href="reviews.html">Отзывы</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="contacts.html#rules">Правила</a>
+            <a href="contacts.html#privacy">Конфиденциальность</a>
+          </div>
+        </div>
+        <p class="msx-foot-warn">Сайт предназначен только для лиц старше 18 лет. Администрация не несёт ответственности за размещённую пользователями информацию.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 18+ Gate -->
+  <div class="msx-modal" data-msx-modal="age">
+    <div class="msx-modal-box msx-age-box">
+      <img src="templates/MSKSEX/img/age-confirm-image-2.svg" alt="">
+      <h2 class="msx-modal-title" style="margin-bottom:10px;">Вам уже исполнилось 18 лет?</h2>
+      <p style="margin:0 0 20px;font-size:14px;color:var(--msx-muted);">Материалы сайта предназначены исключительно для совершеннолетних посетителей.</p>
+      <button type="button" class="msx-btn-solid" data-msx-age-confirm style="width:100%;height:46px;">Да, мне уже есть 18 лет</button>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="msx-modal" data-msx-modal="auth">
+    <div class="msx-modal-box">
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-close"></use></svg></button>
+      <h2 class="msx-modal-title">Вход в кабинет</h2>
+      <form data-msx-form>
+        <div class="msx-field"><label>E-mail или логин</label><input type="text" required placeholder="name@msksex.ru" data-msx-email></div>
+        <div class="msx-field"><label>Пароль</label><input type="password" required placeholder="••••••"></div>
+        <button type="submit" class="msx-btn-solid" style="width:100%;height:44px;">Войти</button>
+        <div class="msx-ok-msg">Вход выполнен! <a href="lk-profiles.html" style="color:#166534;font-weight:700;">Открыть кабинет <svg style="width:15px;height:15px;display:inline-block;vertical-align:-2px;" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-arrow-right"></use></svg></a></div>
+      </form>
+      <p style="margin:14px 0 0;font-size:13.5px;color:var(--msx-muted);text-align:center;">
+        Нет аккаунта? <a href="#" data-msx-open="reg" style="color:var(--msx-brand);font-weight:600;">Регистрация</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Reg Modal -->
+  <div class="msx-modal" data-msx-modal="reg">
+    <div class="msx-modal-box">
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-close"></use></svg></button>
+      <h2 class="msx-modal-title">Регистрация рекламодателя</h2>
+      <form data-msx-form>
+        <div class="msx-field"><label>E-mail</label><input type="email" required placeholder="name@mail.ru"></div>
+        <div class="msx-field"><label>Пароль (от 6 символов)</label><input type="password" required></div>
+        <div class="msx-field"><label>Повторите пароль</label><input type="password" required></div>
+                <label class="msx-consent">
+          <input type="checkbox" required>
+          <span>Подтверждаю, что мне есть 18 лет, и согласен с <a href="contacts.html#privacy" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и <a href="contacts.html#rules" target="_blank" rel="noopener noreferrer">правилами сервиса</a></span>
+        </label>
+        <button type="submit" class="msx-btn-solid" style="width:100%;height:44px;">Создать аккаунт</button>
+        <div class="msx-ok-msg">Регистрация выполнена! <a href="lk-profiles.html" style="color:#166534;font-weight:700;">Перейти в кабинет <svg style="width:15px;height:15px;display:inline-block;vertical-align:-2px;" aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-arrow-right"></use></svg></a></div>
+      </form>
+      <p style="margin:14px 0 0;font-size:13.5px;color:var(--msx-muted);text-align:center;">
+        Уже есть аккаунт? <a href="#" data-msx-open="auth" style="color:var(--msx-brand);font-weight:600;">Войти</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="msx-modal" data-msx-modal="review">
+    <div class="msx-modal-box">
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-close"></use></svg></button>
+      <h2 class="msx-modal-title">Оставить отзыв</h2>
+      <form data-msx-form>
+        <div class="msx-field"><label>Ваше имя</label><input type="text" required placeholder="Например, Алексей"></div>
+        <div class="msx-field"><label>Впечатления о встрече</label><textarea required placeholder="Расскажите, как прошла встреча..."></textarea></div>
+        <button type="submit" class="msx-btn-solid" style="width:100%;height:44px;">Опубликовать отзыв</button>
+        <div class="msx-ok-msg">Спасибо! Отзыв отправлен на модерацию.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Complaint Modal -->
+  <div class="msx-modal" data-msx-modal="complaint">
+    <div class="msx-modal-box">
+      <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-close"></use></svg></button>
+      <h2 class="msx-modal-title">Пожаловаться на анкету</h2>
+      <form data-msx-form>
+        <div class="msx-field"><label>Причина обращения</label><textarea required placeholder="Чужие фото, неверная цена или недоступен телефон..."></textarea></div>
+        <button type="submit" class="msx-btn-solid" style="width:100%;height:44px;">Отправить жалобу</button>
+        <div class="msx-ok-msg">Жалоба принята — модерация проверит анкету.</div>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- Mobile Bottom Tabbar (4 items: Главная, Поиск, Метро, Избранное) -->
+  <nav class="msx-tabbar" aria-label="Мобильная навигация">
+    <a href="index.html" class="msx-tabbar-item is-active">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-home"></use></svg>
+      <span>Главная</span>
+    </a>
+    <button type="button" class="msx-tabbar-item" data-msx-tab-search>
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-search"></use></svg>
+      <span>Поиск</span>
+    </button>
+    <a href="metro-search.html" class="msx-tabbar__item is-active" data-dle-href="/metro-search">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-metro"></use></svg>
+      <span>Метро</span>
+    </a>
+    <a href="favorites.html" class="msx-tabbar-item">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-heart"></use></svg>
+      <span>Избранное</span>
+    </a>
+  </nav>
+  <script src="assets/msk-app.js?v=7" defer></script>
+
+<script src="assets/maps/moscow-metro-data.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var data = window.MSX_METRO_DATA;
+  var vp = document.getElementById("msxMetroViewport");
+  var stage = document.getElementById("msxMetroStage");
+  var canvas = document.getElementById("msxMetroCanvas");
+  var chipsWrap = document.getElementById("msxMetroChips");
+  var showBtn = document.getElementById("msxMetroShow");
+  var resetBtn = document.getElementById("msxMetroReset");
+  var countEl = document.getElementById("msxMetroCount");
+  var nearbyCb = document.getElementById("msxMetroNearby");
+  var grid = document.getElementById("msxMetroGrid");
+  if (!data || !canvas) return;
+
+  var selected = new Map(); // id -> station obj
+  var byName = new Map();
+  data.stations.forEach(function (st) { byName.set(st.name.trim().toLowerCase(), st); });
+
+  var frag = document.createDocumentFragment();
+  data.lines.forEach(function (ln) {
+    var d = document.createElement("div");
+    d.className = "msx-metro-line";
+    d.style.left = ln.l;
+    d.style.top = ln.y;
+    d.style.backgroundColor = ln.c;
+    d.textContent = ln.t;
+    frag.appendChild(d);
+  });
+
+  data.stations.forEach(function (st) {
+    st.pins.forEach(function (pin) {
+      var p = document.createElement("div");
+      p.className = "msx-metro-pin";
+      p.setAttribute("data-st-id", st.id);
+      p.setAttribute("title", st.name);
+      p.style.left = pin.left;
+      p.style.top = pin.top;
+      p.style.borderColor = pin.color;
+      frag.appendChild(p);
+    });
+  });
+
+  data.labels.forEach(function (lb) {
+    var st = byName.get(lb.t.trim().toLowerCase());
+    var el = document.createElement("div");
+    el.className = "msx-metro-lbl";
+    el.style.left = lb.l;
+    el.style.top = lb.y;
+    el.textContent = lb.t;
+    if (st) el.setAttribute("data-st-id", st.id);
+    frag.appendChild(el);
+  });
+  canvas.appendChild(frag);
+
+  var byId = new Map();
+  data.stations.forEach(function (st) { byId.set(String(st.id), st); });
+
+  function updateUI() {
+    canvas.querySelectorAll(".is-active").forEach(function (el) { el.classList.remove("is-active"); });
+    chipsWrap.innerHTML = "";
+    selected.forEach(function (st, id) {
+      canvas.querySelectorAll("[data-st-id="" + id + ""]").forEach(function (el) { el.classList.add("is-active"); });
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "msx-metro-chip";
+      chip.innerHTML = "<span class="msx-metro-chip__dot" style="background:" + (st.pins[0] ? st.pins[0].color : "#6e204e") + ""></span><span>" + st.name + "</span><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=11#msx-close"></use></svg>";
+      chip.addEventListener("click", function () { selected.delete(id); updateUI(); filterCards(); });
+      chipsWrap.appendChild(chip);
+    });
+    var n = selected.size;
+    showBtn.textContent = n > 0 ? "Показать анкеты (" + n + " ст.)" : "Показать все анкеты";
+    resetBtn.style.display = n > 0 ? "inline-flex" : "none";
+  }
+
+  function filterCards() {
+    var tiles = grid.querySelectorAll(".msx-tile");
+    var names = Array.from(selected.values()).map(function (s) { return s.name.toLowerCase(); });
+    var shown = 0;
+    tiles.forEach(function (tile) {
+      var st = (tile.getAttribute("data-station") || "").toLowerCase();
+      var match = names.length === 0 || nearbyCb.checked || names.some(function (nm) { return st.indexOf(nm) !== -1 || nm.indexOf(st) !== -1; });
+      tile.style.display = match ? "" : "none";
+      if (match) shown++;
+    });
+    if (names.length > 0 && shown === 0) {
+      tiles.forEach(function (tile, i) { if (i < 4) { tile.style.display = ""; shown++; } });
+      countEl.textContent = shown + " анкет рядом с выбранными станциями";
+    } else {
+      countEl.textContent = shown + " анкет" + (names.length ? " по выбранным станциям" : " в Москве");
+    }
+  }
+
+  canvas.addEventListener("click", function (e) {
+    if (wasDragging) return;
+    var target = e.target.closest("[data-st-id]");
+    if (!target) return;
+    var id = target.getAttribute("data-st-id");
+    var st = byId.get(id);
+    if (!st) return;
+    if (selected.has(id)) selected.delete(id);
+    else selected.set(id, st);
+    updateUI();
+  });
+
+  showBtn.addEventListener("click", function () {
+    filterCards();
+    document.getElementById("msxMetroResults").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  resetBtn.addEventListener("click", function () {
+    selected.clear();
+    updateUI();
+    filterCards();
+  });
+  nearbyCb.addEventListener("change", filterCards);
+
+  // Zoom & center on central Moscow (Ring line around x=740, y=1080)
+  var scale = window.innerWidth < 768 ? 0.58 : 0.78;
+  function applyScale(newScale, keepCenter) {
+    var cx = vp.scrollLeft + vp.clientWidth / 2;
+    var cy = vp.scrollTop + vp.clientHeight / 2;
+    var ratio = newScale / scale;
+    scale = Math.max(0.42, Math.min(1.35, newScale));
+    canvas.style.transform = "scale(" + scale + ")";
+    stage.style.width = Math.round(1480 * scale) + "px";
+    stage.style.height = Math.round(2340 * scale) + "px";
+    if (keepCenter) {
+      vp.scrollLeft = cx * ratio - vp.clientWidth / 2;
+      vp.scrollTop = cy * ratio - vp.clientHeight / 2;
+    } else {
+      vp.scrollLeft = 740 * scale - vp.clientWidth / 2;
+      vp.scrollTop = 1090 * scale - vp.clientHeight / 2;
+    }
+  }
+  applyScale(scale, false);
+
+  document.getElementById("msxZoomIn").addEventListener("click", function () { applyScale(scale + 0.16, true); });
+  document.getElementById("msxZoomOut").addEventListener("click", function () { applyScale(scale - 0.16, true); });
+
+  // Desktop mouse drag to pan
+  var isDown = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0, wasDragging = false;
+  vp.addEventListener("mousedown", function (e) {
+    isDown = true; wasDragging = false;
+    vp.classList.add("is-grabbing");
+    startX = e.pageX; startY = e.pageY;
+    scrollL = vp.scrollLeft; scrollT = vp.scrollTop;
+  });
+  window.addEventListener("mousemove", function (e) {
+    if (!isDown) return;
+    var dx = e.pageX - startX, dy = e.pageY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) wasDragging = true;
+    vp.scrollLeft = scrollL - dx;
+    vp.scrollTop = scrollT - dy;
+  });
+  window.addEventListener("mouseup", function () {
+    isDown = false;
+    vp.classList.remove("is-grabbing");
+    setTimeout(function () { wasDragging = false; }, 30);
+  });
+
+  updateUI();
+});
+</script>
+
+</body>
+</html>
