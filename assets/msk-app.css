@@ -4658,6 +4658,52 @@ img { max-width: 100%; }
   animation: msxLivePulse 2.4s ease-in-out infinite;
 }
 
+/* Neutral service comments in profile.html (neither burgundy nor pink) */
+.msx-pref-card li.has-note {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+.msx-pref-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+.msx-pref-note {
+  padding-left: 25px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+/* Check-video example link & modal player in lk-add.html */
+.lk-check-video-link {
+  color: var(--msx-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lk-check-video-link:hover {
+  color: var(--msx-rose);
+}
+.lk-video-modal {
+  max-width: 520px;
+}
+.lk-video-player-wrap {
+  border-radius: var(--msx-r-md);
+  overflow: hidden;
+  background: #120b10;
+  border: 1px solid var(--msx-line);
+}
+.lk-video-player-wrap video {
+  width: 100%;
+  max-height: 68vh;
+  display: block;
+}
+
 /* Smooth staggered scroll-reveal */
 .msx-reveal {
   opacity: 0;

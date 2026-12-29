@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=48">
+  <link rel="stylesheet" href="assets/msk-app.css?v=49">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -313,10 +313,12 @@
         <span>Максимум 1 файл, до 150 МБ</span>
       </label>
       <div class="lk-media-rules-text">
-        <p>Для подтверждения фотографий и получения значка <b>«Фото проверено»</b> загрузите проверочное видео-проходку с девушкой, чью анкету размещаете на сайте.</p>
-        <p>Длительность ролика: <b>15–20 секунд</b>. Размер файла до <b>150 МБ</b>.</p>
-        <p>На видео девушка должна быть в белье в полный рост, в руках — листок А4, на котором написано: <b>«MSKSEX и сегодняшняя дата»</b>.</p>
-        <p>Девушка должна пройтись, сделать обзор сзади и оборот без замедлений. Разница с фотографиями в анкете не должна быть сильной. Дата на видеопроходке действительна 7 дней.</p>
+        <p>Если хотите подтвердить фотографии и получить значок <b>«Фото проверено»</b>, загрузите проверочное видео-проходку с девушкой, чью анкету размещаете на нашем сайте.</p>
+        <p>Хронометраж ролика: <b>15–20 секунд</b>. Размер файла до <b>150 МБ</b>.</p>
+        <p>На видео девушка должна быть в белье в полный рост, в руках у неё — листок А4, на котором написано: <b>«Msksex и сегодняшняя дата»</b>.</p>
+        <p><a href="https://m.msksex.pro/check-video/Msk-check.mp4" class="lk-check-video-link" data-msx-open="checkVideo">Посмотреть пример проверочного видео</a></p>
+        <p>Разница с фотографиями в анкете не должна быть сильной! Не нужно загружать старые неактуальные фотосессии — проверку не пройдёте. Дата на видеопроходке действительна 7 дней.</p>
+        <p>Проверочное видео не публикуется на странице анкеты — оно нужно только для модерации.</p>
       </div>
     </div>
   </div>
@@ -470,8 +472,44 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+  // Pause check video modal when closed
+  var checkModal = document.querySelector('[data-msx-modal="checkVideo"]');
+  var checkVid = document.getElementById("lkCheckVideoEl");
+  if (checkModal && checkVid) {
+    document.querySelectorAll('[data-msx-open="checkVideo"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        checkVid.currentTime = 0;
+        checkVid.play().catch(function () {});
+      });
+    });
+    checkModal.addEventListener("click", function (e) {
+      if (e.target === checkModal || e.target.closest("[data-msx-close]")) {
+        checkVid.pause();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") checkVid.pause();
+    });
+  }
 });
 </script>
+
+<!-- Modal: Пример проверочного видео -->
+<div class="msx-modal" data-msx-modal="checkVideo" role="dialog" aria-modal="true" aria-label="Пример проверочного видео">
+  <div class="msx-modal-box lk-video-modal">
+    <button type="button" class="msx-modal-close" data-msx-close aria-label="Закрыть"><svg aria-hidden="true"><use href="assets/msk-icons.svg?v=15#msx-close"></use></svg></button>
+    <h2 class="msx-modal-title">Пример проверочного видео</h2>
+    <div class="lk-video-player-wrap">
+      <video id="lkCheckVideoEl" controls playsinline preload="metadata">
+        <source src="https://m.msksex.pro/check-video/Msk-check.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--msx-muted);">
+      <span>В руках листок А4: «Msksex и сегодняшняя дата»</span>
+      <a href="https://m.msksex.pro/check-video/Msk-check.mp4" target="_blank" rel="noopener noreferrer" class="lk-check-video-link">Открыть файл отдельно</a>
+    </div>
+  </div>
+</div>
 
         </div>
       </div>
