@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/msk-app.css?v=49">
+  <link rel="stylesheet" href="assets/msk-app.css?v=50">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -146,6 +146,33 @@
   <!-- 4. Тарифы -->
   <div class="lk-card">
     <h2 class="lk-card__title">4. Тарифы (₽)</h2>
+    <div class="lk-tariff-hint-box">
+      <svg aria-hidden="true"><use href="assets/msk-icons.svg?v=15#msx-alert"></use></svg>
+      <div>
+        <p>Если принимаете в&nbsp;апартаментах, отметьте <b>Апартаменты</b> и&nbsp;укажите цены.</p>
+        <p>Если у&nbsp;вас есть выезд, отметьте куда выезжаете и&nbsp;укажите цены.</p>
+        <p>Ночной тариф заполняйте, только если цены отличаются от&nbsp;дневного тарифа.</p>
+      </div>
+    </div>
+
+    <div class="lk-place-grid">
+      <div class="lk-place-col">
+        <div class="lk-place-col__title">Приём</div>
+        <div class="lk-place-checks">
+          <label class="lk-tag-pill"><input type="checkbox" name="place[]" value="apartments" checked><span>Апартаменты</span></label>
+        </div>
+      </div>
+      <div class="lk-place-col">
+        <div class="lk-place-col__title">Выезд</div>
+        <div class="lk-place-checks">
+          <label class="lk-tag-pill"><input type="checkbox" name="outcall[]" value="flat" checked><span>На квартиру</span></label>
+          <label class="lk-tag-pill"><input type="checkbox" name="outcall[]" value="hotel" checked><span>В гостиницу</span></label>
+          <label class="lk-tag-pill"><input type="checkbox" name="outcall[]" value="house"><span>В загородный дом</span></label>
+          <label class="lk-tag-pill"><input type="checkbox" name="outcall[]" value="sauna"><span>В сауну</span></label>
+        </div>
+      </div>
+    </div>
+
     <div class="lk-tariff-sub">Днём</div>
     <div class="lk-form-grid lk-form-grid--4">
       <div class="lk-field"><label>1 час (у меня)</label><input type="number" placeholder="15000"></div>
@@ -153,7 +180,7 @@
       <div class="lk-field"><label>2 часа (у меня)</label><input type="number" placeholder="28000"></div>
       <div class="lk-field"><label>2 часа (выезд)</label><input type="number" placeholder="32000"></div>
     </div>
-    <div class="lk-tariff-sub" style="margin-top:16px;">Ночью</div>
+    <div class="lk-tariff-sub" style="margin-top:16px;">Ночью <span class="lk-tariff-sub__note">(заполняйте, только если цены отличаются от дневного тарифа)</span></div>
     <div class="lk-form-grid lk-form-grid--4">
       <div class="lk-field"><label>1 час (у меня)</label><input type="number" placeholder="18000"></div>
       <div class="lk-field"><label>1 час (выезд)</label><input type="number" placeholder="20000"></div>

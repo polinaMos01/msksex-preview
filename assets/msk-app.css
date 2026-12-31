@@ -4704,6 +4704,70 @@ img { max-width: 100%; }
   display: block;
 }
 
+/* Tariffs meeting places & instructions in lk-add.html */
+.lk-tariff-hint-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--msx-r-md);
+  background: var(--msx-surface-soft);
+  border: 1px solid var(--msx-line);
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--msx-ink-2);
+}
+.lk-tariff-hint-box svg {
+  width: 18px;
+  height: 18px;
+  color: var(--msx-brand);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.lk-tariff-hint-box p {
+  margin: 0 0 4px;
+}
+.lk-tariff-hint-box p:last-child {
+  margin-bottom: 0;
+}
+.lk-place-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 24px;
+  padding: 14px 16px;
+  border-radius: var(--msx-r-md);
+  border: 1px solid var(--msx-line);
+  background: #ffffff;
+  margin-bottom: 18px;
+}
+.lk-place-col__title {
+  font-family: var(--msx-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--msx-brand);
+  margin-bottom: 8px;
+}
+.lk-place-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lk-tariff-sub__note {
+  font-family: var(--msx-font-ui);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--msx-muted);
+  margin-left: 4px;
+}
+@media (max-width: 768px) {
+  .lk-place-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+  }
+}
+
 /* Smooth staggered scroll-reveal */
 .msx-reveal {
   opacity: 0;
