@@ -496,4 +496,34 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }, 500);
   }
+
+  // 15. Interactive 5-star rating picker in Review modal
+  var rateLabels = { 1: "1 из 5 — Плохо", 2: "2 из 5 — Слабо", 3: "3 из 5 — Нормально", 4: "4 из 5 — Хорошо", 5: "5 из 5 — Отлично" };
+  document.querySelectorAll("[data-msx-rate-picker]").forEach(function (picker) {
+    var stars = Array.from(picker.querySelectorAll("[data-rate-val]"));
+    var inp = picker.querySelector('input[name="rating"]');
+    var lbl = picker.querySelector("[data-msx-rate-text]");
+    var current = parseInt((inp && inp.value) || "5", 10);
+
+    function paint(val, isHover) {
+      stars.forEach(function (s) {
+        var v = parseInt(s.getAttribute("data-rate-val"), 10);
+        s.classList.toggle(isHover ? "is-hover" : "is-active", v <= val);
+        if (!isHover) s.classList.remove("is-hover");
+      });
+      if (lbl) lbl.textContent = rateLabels[val] || "";
+    }
+
+    paint(current, false);
+    stars.forEach(function (s) {
+      var v = parseInt(s.getAttribute("data-rate-val"), 10);
+      s.addEventListener("mouseenter", function () { paint(v, true); });
+      s.addEventListener("click", function () {
+        current = v;
+        if (inp) inp.value = String(v);
+        paint(current, false);
+      });
+    });
+    picker.addEventListener("mouseleave", function () { paint(current, false); });
+  });
 });
