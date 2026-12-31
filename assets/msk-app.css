@@ -3616,7 +3616,7 @@ img { max-width: 100%; }
 }
 .lk-profile-card__actions--3 {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   gap: 8px;
 }
 .lk-profile-card__actions--3 .msx-btn-outline svg {
